@@ -10,11 +10,38 @@ import TechTransmission from "@/components/TechTransmission";
 import { site, experience, projects, contactLinks, cvPath } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: `${site.name} | ${site.role}`,
+  title: `${site.name} — ${site.role}`,
   description: site.description,
 };
 
 const CV_PATH = cvPath;
+
+const portfolioRoutes = [
+  {
+    index: "01",
+    title: "Selected Work",
+    desc: "Recruitment tools, screening workflows, and automation built for real hiring bottlenecks.",
+    href: "#projects",
+  },
+  {
+    index: "02",
+    title: "Profile & Credentials",
+    desc: "Background, HR philosophy, MBA/BBA education, and professional certifications.",
+    href: "/about",
+  },
+  {
+    index: "03",
+    title: "Career Timeline",
+    desc: "End-to-end talent acquisition scope, sourcing operations, and stakeholder delivery.",
+    href: "/experience",
+  },
+  {
+    index: "04",
+    title: "Direct Contact",
+    desc: "Reach out for recruitment mandates, HR workflow projects, or advisory chats.",
+    href: "#contact",
+  },
+];
 
 function StarDivider() {
   return (
@@ -36,58 +63,75 @@ export default function HomePage() {
         <div className="hero-orb hero-orb-1" />
         <div className="hero-orb hero-orb-2" />
         <div className="hero-orb hero-orb-3" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-24 pt-20 lg:grid-cols-2 lg:pt-24">
-          <div className="relative">
-            <Reveal>
-              <p className="masthead-eyebrow">Talent &amp; Recruitment Automation</p>
-            </Reveal>
-            <Reveal delay={70}>
-              <h1 className="hero-title mt-7">
-                <span className="gradient-text">{site.name}</span>
-                <br />
-                Executive talent, <span className="serif-accent">sourced</span> with
-                intelligence.
-              </h1>
-            </Reveal>
-            <Reveal delay={140}>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <p className="hero-badge">
-                  <span className="status-dot" aria-hidden="true" />
-                  Talent Specialist at Enroute International Limited
-                </p>
-                <p className="hero-role">
-                  <RoleTypewriter />
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={210}>
-              <p className="hero-sub mt-6">{site.heroSub}</p>
-            </Reveal>
-            <Reveal delay={280}>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <MagneticButton>
-                  <Link href="#projects" className="btn btn-primary">
-                    Explore Projects
-                  </Link>
-                </MagneticButton>
-                <MagneticButton>
-                  <a
-                    href={CV_PATH}
-                    download
-                    className="btn btn-secondary"
-                    aria-label="Download Khaled Seifullaha's CV as PDF"
-                  >
-                    Download CV
-                  </a>
-                </MagneticButton>
-              </div>
-            </Reveal>
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 lg:grid-cols-2 lg:pt-20">
+          {/* .stagger-children cascades every direct child smoothly on mount */}
+          <div className="relative stagger-children">
+            <p className="masthead-eyebrow">Talent Acquisition &amp; HR Systems</p>
+
+            <h1 className="hero-title mt-6">
+              <span className="gradient-text">{site.name}</span>
+              <br />
+              Executive talent, <span className="serif-accent">sourced</span> with
+              clarity.
+            </h1>
+
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <p className="hero-badge">
+                <span className="status-dot" aria-hidden="true" />
+                Talent Specialist at Enroute International Limited
+              </p>
+              <p className="hero-role">
+                <RoleTypewriter />
+              </p>
+            </div>
+
+            <p className="hero-sub mt-6">{site.heroSub}</p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <MagneticButton>
+                <Link href="#projects" className="btn btn-primary">
+                  Explore Selected Work
+                </Link>
+              </MagneticButton>
+              <MagneticButton>
+                <a
+                  href={CV_PATH}
+                  download
+                  className="btn btn-secondary"
+                  aria-label="Download Khaled Seifullaha's CV as PDF"
+                >
+                  Download CV
+                </a>
+              </MagneticButton>
+            </div>
           </div>
 
-          <Reveal delay={150}>
+          <Reveal delay={160}>
             <ThreeDCard />
           </Reveal>
         </div>
+
+        {/* ─── Multipage Executive Directory Strip ─── */}
+        <div className="relative mx-auto max-w-6xl px-5 pb-20">
+          <div className="route-index-grid stagger-children">
+            {portfolioRoutes.map((item) => (
+              <Link key={item.title} href={item.href} className="route-card">
+                <span className="route-card-kicker">
+                  <span>{item.index}</span>
+                  <span className="route-card-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
+                <div>
+                  <h2 className="route-card-title">{item.title}</h2>
+                  <p className="route-card-desc mt-1.5">{item.desc}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         <WaveDivider />
       </section>
 
@@ -100,11 +144,12 @@ export default function HomePage() {
               <div>
                 <p className="section-index">01 / Selected Work</p>
                 <h2 className="section-title mt-5">
-                  Tools that give recruiters <span className="serif-accent">their hours back</span>
+                  Tools that give recruiters{" "}
+                  <span className="serif-accent">their hours back</span>
                 </h2>
                 <p className="section-subtitle mt-4">
-                  Recruitment workflows, AI agents, and web tools built to remove the manual
-                  busywork from hiring.
+                  Recruitment workflows, AI assistants, and internal web tools built to
+                  remove manual busywork from hiring.
                 </p>
               </div>
               <p className="editorial-meta">
@@ -116,9 +161,10 @@ export default function HomePage() {
               </p>
             </div>
           </Reveal>
+
           <div className="project-grid mt-12">
             {projects.map((p, i) => (
-              <Reveal key={p.name} delay={i * 80}>
+              <Reveal key={p.name} delay={i * 90}>
                 <article className="project-card corner-frame">
                   <span className="project-index">{p.index}</span>
                   <h3 className="project-name">{p.name}</h3>
@@ -167,13 +213,14 @@ export default function HomePage() {
         <div className="hero-orb hero-orb-2" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <p className="section-index">02 / Experience</p>
+            <p className="section-index">03 / Experience</p>
             <h2 className="section-title mt-5">
-              End-to-end recruitment, <span className="serif-accent">done carefully</span>
+              End-to-end recruitment,{" "}
+              <span className="serif-accent">done carefully</span>
             </h2>
             <p className="section-subtitle mt-4">
-              Managing the full candidate lifecycle at {role.company}, from first sourcing
-              message to signed offer.
+              Managing the full candidate lifecycle at {role.company}, from initial
+              sourcing and structured screening to offer coordination.
             </p>
           </Reveal>
           <div className="timeline mt-12">
@@ -191,12 +238,18 @@ export default function HomePage() {
                       <li key={r}>{r}</li>
                     ))}
                   </ul>
-                  <div className="mt-6">
+                  <div className="mt-6 flex flex-wrap gap-3">
                     <Link
                       href="/experience"
                       className="nav-link inline-flex items-center gap-2 text-accent-light hover:text-foreground"
                     >
                       Full career timeline →
+                    </Link>
+                    <Link
+                      href="/about"
+                      className="nav-link inline-flex items-center gap-2 text-muted hover:text-foreground"
+                    >
+                      Bio &amp; credentials →
                     </Link>
                   </div>
                 </div>
@@ -208,7 +261,7 @@ export default function HomePage() {
 
       <StarDivider />
 
-      {/* ─── 04 · Live technology transmission ─── */}
+      {/* ─── 04 · Capabilities & Stack ─── */}
       <TechTransmission />
 
       <StarDivider />
@@ -219,9 +272,10 @@ export default function HomePage() {
         <div className="grid-lines" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <p className="section-index">04 / Contact</p>
+            <p className="section-index">05 / Contact</p>
             <h2 className="section-title mt-5">
-              Building your next team? <span className="serif-accent">Let&apos;s talk.</span>
+              Building your next team?{" "}
+              <span className="serif-accent">Let&apos;s talk.</span>
             </h2>
             <div className="mt-8">
               <a href={`mailto:${site.email}`} className="contact-hero-link">
@@ -273,7 +327,7 @@ export default function HomePage() {
               <p className="offer-callout-label">When to bring me in</p>
               <p className="offer-callout-text">
                 High-volume sourcing, executive talent search, or modernizing HR workflows
-                with AI-assisted tooling.
+                with practical AI-assisted tooling.
               </p>
             </div>
           </Reveal>
