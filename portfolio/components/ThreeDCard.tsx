@@ -47,7 +47,7 @@ export default function ThreeDCard() {
     card.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
     card.style.setProperty("--glare-o", "1");
 
-    // Weighted studio tilt (±8 deg feels refined, not wobbly)
+    // Weighted studio tilt (Â±8 deg feels refined, not wobbly)
     card.style.transform = `rotateX(${(y * -8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
 
     itemsRef.current.forEach((el) => {
@@ -88,20 +88,20 @@ export default function ThreeDCard() {
         <div className="td-glare" aria-hidden="true" />
 
         {/* Top editorial bar with live Dhaka time */}
-        <div className="td-header" data-z="24">
+        <div className="td-header" data-z="30">
           <p className="td-eyebrow">{site.name}</p>
           <span className="td-clock" aria-label="Local time in Dhaka, Bangladesh">
             <span className="status-dot" aria-hidden="true" />
-            Dhaka {dhakaTime ? `· ${dhakaTime}` : "· GMT+6"}
+            Dhaka {dhakaTime ? `Â· ${dhakaTime}` : "Â· GMT+6"}
           </span>
         </div>
 
         {/* Natural workplace portrait (swap src to /hero.jpg if you add a dark portrait later) */}
-        <div className="td-media" data-z="48">
+        <div className="td-media" data-z="60">
           <div className="relative aspect-[4/3] w-full overflow-hidden">
             <Image
               src="/khaled-at-work.jpg"
-              alt={`${site.name} — ${site.role}`}
+              alt={`${site.name} â€” ${site.role}`}
               fill
               sizes="(max-width: 768px) 100vw, 420px"
               className="object-cover object-[72%_22%] scale-[1.08]"
@@ -112,7 +112,7 @@ export default function ThreeDCard() {
         </div>
 
         {/* Primary route actions */}
-        <div className="td-actions" data-z="20">
+        <div className="td-actions" data-z="26">
           <Link href="/skills-services" className="btn btn-primary flex-1">
             View Services
           </Link>
@@ -122,7 +122,7 @@ export default function ThreeDCard() {
         </div>
 
         {/* Quick 1-click email copy strip */}
-        <div className="td-quick-row" data-z="14">
+        <div className="td-quick-row" data-z="18">
           <button
             type="button"
             onClick={handleCopyEmail}
@@ -131,7 +131,7 @@ export default function ThreeDCard() {
           >
             <span className="truncate">{site.email}</span>
             <span className={`td-copy-pill ${copied ? "is-copied" : ""}`}>
-              {copied ? "Copied ✓" : "Copy"}
+              {copied ? "Copied âœ“" : "Copy"}
             </span>
           </button>
         </div>

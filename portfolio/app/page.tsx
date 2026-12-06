@@ -10,6 +10,7 @@ import TechTransmission from "@/components/TechTransmission";
 import ProjectCover from "@/components/ProjectCover";
 import StatStrip from "@/components/StatStrip";
 import Marquee from "@/components/Marquee";
+import Tilt from "@/components/Tilt";
 import { site, experience, projects, contactLinks, cvPath, principles } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -67,6 +68,7 @@ export default function HomePage() {
         <div className="hero-orb hero-orb-1" />
         <div className="hero-orb hero-orb-2" />
         <div className="hero-orb hero-orb-3" />
+        <div className="dot-grid" aria-hidden="true" />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-14 pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:pt-20">
           {/* .stagger-children cascades every direct child smoothly on mount */}
@@ -133,18 +135,20 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-6xl px-5 py-16">
           <div className="route-index-grid stagger-children">
             {portfolioRoutes.map((item) => (
-              <Link key={item.title} href={item.href} className="route-card">
-                <span className="route-card-kicker">
-                  <span>{item.index}</span>
-                  <span className="route-card-arrow" aria-hidden="true">
-                    ↗
+              <Tilt key={item.title} max={9} radius={16}>
+                <Link href={item.href} className="route-card">
+                  <span className="route-card-kicker">
+                    <span>{item.index}</span>
+                    <span className="route-card-arrow" aria-hidden="true">
+                      ↗
+                    </span>
                   </span>
-                </span>
-                <div>
-                  <h2 className="route-card-title">{item.title}</h2>
-                  <p className="route-card-desc mt-1.5">{item.desc}</p>
-                </div>
-              </Link>
+                  <div>
+                    <h2 className="route-card-title">{item.title}</h2>
+                    <p className="route-card-desc mt-1.5">{item.desc}</p>
+                  </div>
+                </Link>
+              </Tilt>
             ))}
           </div>
         </div>
@@ -182,46 +186,48 @@ export default function HomePage() {
           <div className="project-grid mt-12">
             {projects.map((p, i) => (
               <Reveal key={p.name} delay={i * 90}>
-                <article className="project-card corner-frame">
-                  <ProjectCover
-                    variant={p.cover}
-                    index={p.index}
-                    label={p.role ?? "Project"}
-                  />
-                  <div className="project-body">
-                    <div className="project-meta">
-                      <span className="project-index">{p.index}</span>
-                      <span className="project-year">{p.year}</span>
-                    </div>
-                    <h3 className="project-name">{p.name}</h3>
-                    <p className="project-tagline">{p.tagline}</p>
-                    {p.stack?.length ? (
-                      <div className="stack-chips">
-                        {p.stack.map((t) => (
-                          <span key={t} className="stack-chip">
-                            {t}
-                          </span>
-                        ))}
+                <Tilt radius={18} max={6}>
+                  <article className="project-card corner-frame">
+                    <ProjectCover
+                      variant={p.cover}
+                      index={p.index}
+                      label={p.role ?? "Project"}
+                    />
+                    <div className="project-body">
+                      <div className="project-meta">
+                        <span className="project-index">{p.index}</span>
+                        <span className="project-year">{p.year}</span>
                       </div>
-                    ) : null}
-                    <div className="project-links">
-                      {p.external ? (
-                        <a
-                          href={p.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-link"
-                        >
-                          {p.cta} ↗
-                        </a>
-                      ) : (
-                        <Link href={p.href} className="project-link">
-                          {p.cta} →
-                        </Link>
-                      )}
+                      <h3 className="project-name">{p.name}</h3>
+                      <p className="project-tagline">{p.tagline}</p>
+                      {p.stack?.length ? (
+                        <div className="stack-chips">
+                          {p.stack.map((t) => (
+                            <span key={t} className="stack-chip">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
+                      <div className="project-links">
+                        {p.external ? (
+                          <a
+                            href={p.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-link"
+                          >
+                            {p.cta} ↗
+                          </a>
+                        ) : (
+                          <Link href={p.href} className="project-link">
+                            {p.cta} →
+                          </Link>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </Tilt>
               </Reveal>
             ))}
           </div>
@@ -232,7 +238,8 @@ export default function HomePage() {
       <section className="section pt-0" id="featured">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
-            <article className="featured-case corner-frame">
+            <Tilt radius={22} max={4}>
+              <article className="featured-case corner-frame">
               <div className="featured-case-copy">
                 <p className="section-index">Highlighted project</p>
                 <h2 className="featured-case-title">{featured.name}</h2>
@@ -274,7 +281,8 @@ export default function HomePage() {
               <div className="featured-case-art">
                 <ProjectCover variant="poster" index="01" label="Live" />
               </div>
-            </article>
+              </article>
+            </Tilt>
           </Reveal>
         </div>
       </section>
@@ -295,11 +303,13 @@ export default function HomePage() {
           <div className="principle-grid mt-10">
             {principles.map((p, i) => (
               <Reveal key={p.index} delay={i * 80}>
-                <article className="principle-card corner-frame">
-                  <span className="principle-index">{p.index}</span>
-                  <h3 className="principle-title">{p.title}</h3>
-                  <p className="principle-text">{p.text}</p>
-                </article>
+                <Tilt radius={18} max={8}>
+                  <article className="principle-card corner-frame">
+                    <span className="principle-index">{p.index}</span>
+                    <h3 className="principle-title">{p.title}</h3>
+                    <p className="principle-text">{p.text}</p>
+                  </article>
+                </Tilt>
               </Reveal>
             ))}
           </div>

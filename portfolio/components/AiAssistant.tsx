@@ -2,21 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import Robot from "./Robot";
-import { chatQA } from "@/data/site";
+import RobotStage from "./RobotStage";
+import { chatQA, site } from "@/data/site";
 
 type Msg = { from: "bot" | "user"; text: string };
 
-const WELCOME = `Hi! I'm T-Bot, ${""}your AI assistant for Khaled's portfolio. Ask me anything about his experience, skills, or how to reach him.`;
+const WELCOME = `Hi! I'm T-Bot, your AI assistant for Khaled's portfolio. Ask me anything about his experience, skills, or how to reach him.`;
 
 export default function AiAssistant() {
   const [open, setOpen] = useState(false);
-  const [greeting, setGreeting] = useState(true);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
   const [asked, setAsked] = useState<Set<number>>(new Set());
   const [userText, setUserText] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
-  const dismissedRef = useRef(false);
 
   const botSay = (text: string) => {
     setTyping(true);
@@ -43,24 +42,9 @@ export default function AiAssistant() {
     botSay(
       match
         ? match.a
-        : `Good question! I'm a simple demo assistant. Try one of the quick questions below, or email ${"khaledseifullaha@gmail.com"} directly.`
+        : `Good question! I'm a simple demo assistant. Try one of the quick questions below, or email ${site.email} directly.`
     );
   };
-
-  // Auto-hide the initial greeting after a few seconds.
-  useEffect(() => {
-    const t = setTimeout(() => setGreeting(false), 7000);
-    return () => clearTimeout(t);
-  }, []);
-
-  // Re-show the greeting a few seconds after the chat is closed.
-  useEffect(() => {
-    if (open) return;
-    const t = setTimeout(() => {
-      if (!dismissedRef.current) setGreeting(true);
-    }, 6000);
-    return () => clearTimeout(t);
-  }, [open]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -68,27 +52,17 @@ export default function AiAssistant() {
     }
   }, [messages, typing]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <div className="ai-widget">
-      <div className={`ai-greeting ${greeting && !open ? "show" : ""}`} onClick={() => setOpen(true)}>
-        <div className="ai-greeting-header">
-          <span className="ai-greeting-badge">T-Bot · AI Assistant</span>
-          <button
-            className="ai-greeting-close"
-            onClick={(e) => {
-              e.stopPropagation();
-              dismissedRef.current = true;
-              setGreeting(false);
-            }}
-            aria-label="Dismiss greeting"
-          >
-            ✕
-          </button>
-        </div>
-        <p className="ai-greeting-text">Hi! 👋 Ask me anything about Khaled&apos;s work, skills, or how to get in touch.</p>
-      </div>
-
-      <div className={`ai-chat ${open ? "open" : ""}`} role="dialog" aria-label="AI assistant chat">
+      <div className={`ai-chat ${open ? "open" : ""}`} role="dialog" aria-label="AI assistant chat" aria-hidden={!open}>
         <div className="ai-header">
           <div className="ai-header-info">
             <div className="ai-avatar">
@@ -133,39 +107,22 @@ export default function AiAssistant() {
           ))}
         </div>
 
-        <div className="border-t border-border-glass p-3">
-          <div className="flex gap-2">
-            <input
-              value={userText}
-              onChange={(e) => setUserText(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && submitFreeText()}
-              placeholder="Ask me anything…"
-              className="w-full rounded-xl border border-border-glass bg-surface-2 px-4 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-accent"
-              aria-label="Type a question"
-            />
-            <button
-              onClick={submitFreeText}
-              className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
-              aria-label="Send message"
-            >
-              ➤
-            </button>
-          </div>
+        <div className="ai-input-row">
+          <input
+            value={userText}
+            onChange={(e) => setUserText(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && submitFreeText()}
+            placeholder="Ask me anything…"
+            className="ai-input"
+            aria-label="Type a question"
+          />
+          <button onClick={submitFreeText} className="ai-send" aria-label="Send message">
+            ➤
+          </button>
         </div>
       </div>
 
-      <button
-        className="ai-toggle"
-        onClick={() => {
-          setGreeting(false);
-          setOpen((v) => !v);
-        }}
-        aria-label={open ? "Close AI assistant" : "Open AI assistant"}
-        aria-expanded={open}
-      >
-        <span className="ai-toggle-pulse" aria-hidden="true" />
-        <Robot />
-      </button>
+      <RobotStage open={open} onToggle={() => setOpen((v) => !v)} />
     </div>
   );
 }
