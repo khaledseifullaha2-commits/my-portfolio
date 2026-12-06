@@ -1,29 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import StatusBar from "@/components/StatusBar";
 import Footer from "@/components/Footer";
-import Dock from "@/components/Dock";
-import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
-import AiAssistant from "@/components/AiAssistant";
 import { site } from "@/data/site";
 
-/* Editorial serif used only for italic accent words in headlines */
-const serifItalic = Instrument_Serif({
-  weight: "400",
-  style: "italic",
+const fontEditorial = Newsreader({
   subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
   variable: "--font-editorial",
   display: "swap",
 });
 
+const fontBody = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const fontCode = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-code",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://my-portfolio-main-cyan-chi.vercel.app"),
+  metadataBase: new URL("https://khaledseifullaha.vercel.app"),
   title: {
-    default: `${site.name} | ${site.role}`,
-    template: `%s | ${site.name}`,
+    default: `${site.name} — ${site.role}`,
+    template: `%s — ${site.name}`,
   },
   description: site.description,
   keywords: [
@@ -31,13 +40,12 @@ export const metadata: Metadata = {
     "Talent Specialist",
     "Executive Talent Specialist",
     "Talent Acquisition",
-    "Recruitment",
+    "Recruitment Operations",
     "HR",
     "Dhaka",
     "Bangladesh",
-    "AI recruitment",
     "Candidate Sourcing",
-    "HR automation",
+    "HR Automation",
   ],
   authors: [{ name: site.name }],
   creator: site.name,
@@ -45,21 +53,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: `${site.name} - Portfolio`,
-    title: `${site.name} | ${site.role}`,
+    siteName: site.name,
+    title: `${site.name} — ${site.role}`,
     description: site.description,
     images: [
       {
         url: "/hero.jpg",
         width: 1200,
         height: 630,
-        alt: site.name,
+        alt: `${site.name} — ${site.role}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.role}`,
+    title: `${site.name} — ${site.role}`,
     description: site.description,
     images: ["/hero.jpg"],
   },
@@ -71,24 +79,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#0a0708",
+  colorScheme: "light",
+  themeColor: "#faf9f6",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={serifItalic.variable}>
-      <body className="min-h-screen antialiased">
+    <html
+      lang="en"
+      className={`${fontEditorial.variable} ${fontBody.variable} ${fontCode.variable}`}
+    >
+      <body className="min-h-screen flex flex-col antialiased">
         <ScrollProgress />
-        <CustomCursor />
         <header className="site-header">
-          <StatusBar />
           <Navbar />
         </header>
-        <main className="pt-[5.75rem]">{children}</main>
+        <main className="flex-1 pt-24 md:pt-28">{children}</main>
         <Footer />
-        <Dock />
-        <AiAssistant />
       </body>
     </html>
   );
