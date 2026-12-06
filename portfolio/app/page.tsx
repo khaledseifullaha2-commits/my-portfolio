@@ -7,7 +7,10 @@ import MagneticButton from "@/components/MagneticButton";
 import RoleTypewriter from "@/components/RoleTypewriter";
 import Milestones from "@/components/Milestones";
 import TechTransmission from "@/components/TechTransmission";
-import { site, experience, projects, contactLinks, cvPath } from "@/data/site";
+import ProjectCover from "@/components/ProjectCover";
+import StatStrip from "@/components/StatStrip";
+import Marquee from "@/components/Marquee";
+import { site, experience, projects, contactLinks, cvPath, principles } from "@/data/site";
 
 export const metadata: Metadata = {
   title: `${site.name} — ${site.role}`,
@@ -55,6 +58,7 @@ function StarDivider() {
 
 export default function HomePage() {
   const role = experience[0];
+  const featured = projects[0];
 
   return (
     <>
@@ -64,13 +68,13 @@ export default function HomePage() {
         <div className="hero-orb hero-orb-2" />
         <div className="hero-orb hero-orb-3" />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 lg:grid-cols-2 lg:pt-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-14 pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:pt-20">
           {/* .stagger-children cascades every direct child smoothly on mount */}
           <div className="relative stagger-children">
-            <p className="masthead-eyebrow">Talent Acquisition &amp; HR Systems</p>
+            <p className="masthead-eyebrow">Talent Acquisition &amp; HR Systems · Dhaka</p>
 
             <h1 className="hero-title mt-6">
-              <span className="gradient-text">{site.name}</span>
+              <span className="hero-name gradient-text">{site.name}</span>
               <br />
               Executive talent, <span className="serif-accent">sourced</span> with
               clarity.
@@ -105,6 +109,8 @@ export default function HomePage() {
                 </a>
               </MagneticButton>
             </div>
+
+            <StatStrip />
           </div>
 
           <Reveal delay={160}>
@@ -112,8 +118,19 @@ export default function HomePage() {
           </Reveal>
         </div>
 
+        <Marquee
+          items={[
+            "Executive search",
+            "Candidate sourcing",
+            "Structured interviews",
+            "Talent research",
+            "HR automation",
+            "AI tooling",
+          ]}
+        />
+
         {/* ─── Multipage Executive Directory Strip ─── */}
-        <div className="relative mx-auto max-w-6xl px-5 pb-20">
+        <div className="relative mx-auto max-w-6xl px-5 py-16">
           <div className="route-index-grid stagger-children">
             {portfolioRoutes.map((item) => (
               <Link key={item.title} href={item.href} className="route-card">
@@ -166,34 +183,122 @@ export default function HomePage() {
             {projects.map((p, i) => (
               <Reveal key={p.name} delay={i * 90}>
                 <article className="project-card corner-frame">
-                  <span className="project-index">{p.index}</span>
-                  <h3 className="project-name">{p.name}</h3>
-                  <p className="project-tagline">{p.tagline}</p>
-                  {p.stack?.length ? (
-                    <div className="stack-chips">
-                      {p.stack.map((t) => (
-                        <span key={t} className="stack-chip">
-                          {t}
-                        </span>
-                      ))}
+                  <ProjectCover
+                    variant={p.cover}
+                    index={p.index}
+                    label={p.role ?? "Project"}
+                  />
+                  <div className="project-body">
+                    <div className="project-meta">
+                      <span className="project-index">{p.index}</span>
+                      <span className="project-year">{p.year}</span>
                     </div>
-                  ) : null}
-                  <div className="project-links">
-                    {p.external ? (
-                      <a
-                        href={p.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link"
-                      >
-                        {p.cta} ↗
-                      </a>
-                    ) : (
-                      <Link href={p.href} className="project-link">
-                        {p.cta} →
-                      </Link>
-                    )}
+                    <h3 className="project-name">{p.name}</h3>
+                    <p className="project-tagline">{p.tagline}</p>
+                    {p.stack?.length ? (
+                      <div className="stack-chips">
+                        {p.stack.map((t) => (
+                          <span key={t} className="stack-chip">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                    <div className="project-links">
+                      {p.external ? (
+                        <a
+                          href={p.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link"
+                        >
+                          {p.cta} ↗
+                        </a>
+                      ) : (
+                        <Link href={p.href} className="project-link">
+                          {p.cta} →
+                        </Link>
+                      )}
+                    </div>
                   </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Featured Case (Liam-style highlighted project) ─── */}
+      <section className="section pt-0" id="featured">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <article className="featured-case corner-frame">
+              <div className="featured-case-copy">
+                <p className="section-index">Highlighted project</p>
+                <h2 className="featured-case-title">{featured.name}</h2>
+                <p className="featured-case-tagline">{featured.tagline}</p>
+
+                <div className="featured-spec">
+                  <div>
+                    <span>Role</span>
+                    <b>{featured.role}</b>
+                  </div>
+                  <div>
+                    <span>Stack</span>
+                    <b>{featured.stack?.join(" · ")}</b>
+                  </div>
+                  <div>
+                    <span>Year</span>
+                    <b>{featured.year}</b>
+                  </div>
+                </div>
+
+                <ul className="featured-list">
+                  {featured.highlights?.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <MagneticButton>
+                    <Link href={featured.href} className="btn btn-primary">
+                      Open the live tool →
+                    </Link>
+                  </MagneticButton>
+                  <a href="#projects" className="btn btn-secondary">
+                    All selected work
+                  </a>
+                </div>
+              </div>
+
+              <div className="featured-case-art">
+                <ProjectCover variant="poster" index="01" label="Live" />
+              </div>
+            </article>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ─── 02 · Approach ─── */}
+      <section className="section pt-0" id="approach">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <div className="editorial-head">
+              <div>
+                <p className="section-index">02 / Approach</p>
+                <h2 className="section-title mt-5">
+                  How I <span className="serif-accent">work</span>
+                </h2>
+              </div>
+            </div>
+          </Reveal>
+          <div className="principle-grid mt-10">
+            {principles.map((p, i) => (
+              <Reveal key={p.index} delay={i * 80}>
+                <article className="principle-card corner-frame">
+                  <span className="principle-index">{p.index}</span>
+                  <h3 className="principle-title">{p.title}</h3>
+                  <p className="principle-text">{p.text}</p>
                 </article>
               </Reveal>
             ))}
@@ -203,17 +308,17 @@ export default function HomePage() {
 
       <StarDivider />
 
-      {/* ─── 02 · Chronology ─── */}
+      {/* ─── 03 · Chronology ─── */}
       <Milestones />
 
       <StarDivider />
 
-      {/* ─── 03 · Experience ─── */}
+      {/* ─── 04 · Experience ─── */}
       <section className="section" id="experience">
         <div className="hero-orb hero-orb-2" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <p className="section-index">03 / Experience</p>
+            <p className="section-index">04 / Experience</p>
             <h2 className="section-title mt-5">
               End-to-end recruitment,{" "}
               <span className="serif-accent">done carefully</span>
@@ -261,18 +366,18 @@ export default function HomePage() {
 
       <StarDivider />
 
-      {/* ─── 04 · Capabilities & Stack ─── */}
+      {/* ─── 05 · Capabilities & Stack ─── */}
       <TechTransmission />
 
       <StarDivider />
 
-      {/* ─── 05 · Contact ─── */}
+      {/* ─── 06 · Contact ─── */}
       <section className="section" id="contact">
         <div className="hero-orb hero-orb-1" aria-hidden="true" />
         <div className="grid-lines" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <p className="section-index">05 / Contact</p>
+            <p className="section-index">06 / Contact</p>
             <h2 className="section-title mt-5">
               Building your next team?{" "}
               <span className="serif-accent">Let&apos;s talk.</span>

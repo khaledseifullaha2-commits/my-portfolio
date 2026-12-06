@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Khaled Seifullaha — Portfolio
 
-## Getting Started
+A personal site for a talent acquisition professional: editorial typography, a warm
+charcoal-and-champagne palette, and a few live recruitment tools embedded as case studies.
 
-First, run the development server:
+Live: [khaledseifullaha.vercel.app](https://khaledseifullaha.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, Tailwind CSS 4 |
+| Type | Fraunces (serif), Plus Jakarta Sans, JetBrains Mono |
+| Hosting | Vercel |
+
+## Routes
+
+| Path | Purpose |
+| --- | --- |
+| `/` | Masthead, selected work, featured case study, approach, experience, contact |
+| `/about` | Profile, philosophy, facts panel, milestones, education, certifications |
+| `/experience` | Career timeline, education rail, certifications |
+| `/skills-services` | Bento grid of competencies and services |
+| `/contact` | Direct channels plus a mailto composer form |
+| `/job-poster` | Live AI Job Poster Generator demo |
+| `/api/job-poster/extract` | Route handler that parses a job description |
+
+## Content
+
+All copy, links, projects, stats, principles, facts, education, and certifications live in
+one file:
+
+```
+data/site.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Edit that file and every page updates. Nothing else needs touching to change wording,
+add a project, or rotate a stat.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Design system
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`app/globals.css` holds the token layer (`--bg`, `--accent`, `--surface`, `--border-glass`,
+easing curves, shadows) followed by component styles: `.hero-title`, `.section`,
+`.route-card`, `.project-card`, `.featured-case`, `.timeline`, `.stat-strip`,
+`.marquee-band`, `.contact-form`, and the rest.
 
-## Learn More
+Component styles are grouped under a `2026 UPGRADE` banner near the end of the file, so
+the original token layer stays readable.
 
-To learn more about Next.js, take a look at the following resources:
+## Local development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd portfolio
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open http://localhost:3000.
 
-## Deploy on Vercel
+## Production build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+On low-memory machines, use the webpack builder and raise the heap:
+
+```bash
+# Windows PowerShell
+$env:NODE_OPTIONS="--max-old-space-size=3072"; npx next build --webpack
+```
+
+## CV
+
+`public/Khaled-Seifullaha-CV.pdf` is generated from `scripts/cv.html` so the PDF and the
+site never drift apart. To regenerate:
+
+```bash
+# Windows: Chrome or Edge installed
+chrome --headless=new --no-pdf-header-footer \
+  --print-to-pdf="public/Khaled-Seifullaha-CV.pdf" "scripts/cv.html"
+```
+
+The template is A4, single page, ATS-friendly: real text, no tables, no columns for
+critical content.
+
+## SEO
+
+`app/layout.tsx` sets metadata plus `Person` JSON-LD; `app/sitemap.ts` and `app/robots.ts`
+point at the canonical domain `https://khaledseifullaha.vercel.app`.

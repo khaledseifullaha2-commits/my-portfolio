@@ -4,6 +4,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import WaveDivider from "@/components/WaveDivider";
+import FactsPanel from "@/components/FactsPanel";
 import { site, about, education, certifications } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -57,6 +58,13 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+
+        <div className="relative mx-auto max-w-6xl px-5 pb-16">
+          <Reveal>
+            <FactsPanel />
+          </Reveal>
+        </div>
+
         <WaveDivider />
       </section>
 

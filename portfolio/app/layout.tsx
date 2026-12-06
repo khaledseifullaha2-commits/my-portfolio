@@ -92,6 +92,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${fontEditorial.variable} ${fontBody.variable} ${fontCode.variable}`}
     >
       <body className="min-h-screen flex flex-col antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: site.name,
+              jobTitle: site.role,
+              email: `mailto:${site.email}`,
+              telephone: site.phone,
+              url: "https://khaledseifullaha.vercel.app",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Dhaka",
+                addressCountry: "BD",
+              },
+              sameAs: [site.github, site.linkedin],
+              knowsAbout: [
+                "Talent Acquisition",
+                "Recruitment Operations",
+                "Human Resource Management",
+                "AI Productivity Tools",
+                "Candidate Sourcing",
+              ],
+            }),
+          }}
+        />
         <ScrollProgress />
         <CustomCursor />
         <header className="site-header">

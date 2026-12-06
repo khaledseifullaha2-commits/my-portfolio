@@ -3,7 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import WaveDivider from "@/components/WaveDivider";
-import { site, experience } from "@/data/site";
+import { site, experience, education, certifications } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -55,6 +55,57 @@ export default function ExperiencePage() {
                     ))}
                   </ul>
                 </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Education Timeline ─── */}
+      <section className="section pt-0">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionHeading
+            index="02"
+            title="Education"
+            subtitle="A management and human-resource foundation, built one qualification at a time."
+          />
+          <div className="milestone-rail mt-10" style={{ paddingLeft: "46px" }}>
+            <ol className="m-0 list-none p-0">
+              {education.map((edu, i) => (
+                <li key={`${edu.badge}-${i}`} className="milestone">
+                  <Reveal delay={i * 70}>
+                    <span className="milestone-node" aria-hidden="true" />
+                    <article className="milestone-card corner-frame">
+                      <div className="milestone-top">
+                        <span className="milestone-index">{edu.badge}</span>
+                        <span className="milestone-range">{edu.detail}</span>
+                      </div>
+                      <h3 className="milestone-title">{edu.degree}</h3>
+                      <p className="milestone-org">{edu.school}</p>
+                    </article>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Certifications ─── */}
+      <section className="section pt-0">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionHeading
+            index="03"
+            title="Certifications & Training"
+            subtitle="Kept current through structured interviewing, RMG compliance, and AI productivity training."
+          />
+          <div className="cert-list mt-10">
+            {certifications.map((cert, i) => (
+              <Reveal key={cert} delay={i * 60} className="cert-item">
+                <span className="cert-icon text-accent-light" aria-hidden="true">
+                  ✓
+                </span>
+                <span>{cert}</span>
               </Reveal>
             ))}
           </div>

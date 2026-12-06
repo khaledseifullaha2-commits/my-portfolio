@@ -276,6 +276,8 @@ export const contactLinks = [
   { icon: "📍", label: site.location, href: site.mapsUrl, external: true },
 ];
 
+export type ProjectCover = "poster" | "workflow" | "automation";
+
 export type Project = {
   index: string;
   name: string;
@@ -288,6 +290,10 @@ export type Project = {
   choice?: string;
   deliverable?: string;
   impact?: string;
+  year?: string;
+  role?: string;
+  cover?: ProjectCover;
+  highlights?: string[];
 };
 
 export const projects: Project[] = [
@@ -298,6 +304,14 @@ export const projects: Project[] = [
     href: "/job-poster",
     cta: "Try it live",
     stack: ["Next.js", "Gemini API", "html-to-image"],
+    year: "2026",
+    role: "Design & build",
+    cover: "poster",
+    highlights: [
+      "Zero-API parser fills the poster the moment a JD is pasted",
+      "Ten layouts, corporate themes, and per-part colour control",
+      "One-click 1080×1350 PNG export with self-hosted fonts",
+    ],
     bottleneck:
       "Recruiters rewrite job ads into social-ready posters by hand, a slow, inconsistent process that blocks quick hiring pushes.",
     choice:
@@ -316,6 +330,14 @@ export const projects: Project[] = [
     external: true,
     cta: "View on GitHub",
     stack: ["Hermes Agent", "Streamlit", "Outlook"],
+    year: "2026",
+    role: "Workflow automation",
+    cover: "workflow",
+    highlights: [
+      "Turns scattered follow-ups into a single tracked queue",
+      "Outlook integration keeps reminders in the inbox flow",
+      "Natural-language task capture through an AI agent",
+    ],
   },
   {
     index: "03",
@@ -326,6 +348,53 @@ export const projects: Project[] = [
     external: true,
     cta: "View on GitHub",
     stack: ["Python", "Scrapers", "Workflow Automation"],
+    year: "2025 — 2026",
+    role: "Tooling",
+    cover: "automation",
+    highlights: [
+      "Scripted sourcing and data-extraction pipelines",
+      "Repeatable workflows instead of one-off manual passes",
+      "Built to slot into an existing ATS and inbox routine",
+    ],
+  },
+];
+
+/** Hero proof points — qualitative, drawn from the verified record above. */
+export const stats: { value: string; label: string; hint: string }[] = [
+  { value: "Full-cycle", label: "Talent acquisition", hint: "source → screen → offer" },
+  { value: "MBA", label: "Education", hint: "Jagannath University" },
+  { value: "04", label: "Certifications", hint: "RMG · interviews · AI" },
+  { value: "AI-native", label: "Tooling", hint: "sourcing workflows" },
+];
+
+/** Quick personal snapshot (Sohag-style facts panel). */
+export const facts: { label: string; value: string }[] = [
+  { label: "Based in", value: "Dhaka, Bangladesh" },
+  { label: "Current role", value: "Executive, Talent Specialist" },
+  { label: "Company", value: "Enroute International Limited" },
+  { label: "Experience", value: "End-to-end recruitment" },
+  { label: "Education", value: "MBA — Human Resource Management" },
+  { label: "Languages", value: "Bangla · English" },
+  { label: "Availability", value: "Open to opportunities" },
+  { label: "Focus", value: "Talent research & HR systems" },
+];
+
+/** How I work — three operating principles. */
+export const principles: { index: string; title: string; text: string }[] = [
+  {
+    index: "01",
+    title: "Sourcing with intent",
+    text: "Start from the role's real success criteria, map the market, and build a shortlist that a hiring manager can act on — not a pile of résumés.",
+  },
+  {
+    index: "02",
+    title: "Signal over noise",
+    text: "Structured screening, clear scorecards, and honest candidate communication. Every hand-off is documented so decisions stay defensible.",
+  },
+  {
+    index: "03",
+    title: "Tools that remove busywork",
+    text: "Practical AI and automation for the repetitive parts — research, formatting, reminders — so human attention goes where it matters.",
   },
 ];
 

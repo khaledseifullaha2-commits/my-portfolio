@@ -4,6 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import WaveDivider from "@/components/WaveDivider";
 import MagneticButton from "@/components/MagneticButton";
 import BentoTile from "@/components/BentoTile";
+import Marquee from "@/components/Marquee";
 import Link from "next/link";
 import { site, bento, services, projects, stackStrip } from "@/data/site";
 
@@ -39,15 +40,16 @@ export default function SkillsServicesPage() {
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-24">
           <Reveal>
             <p className="section-index">03 / Skills &amp; Services</p>
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
-              Skills &amp; <span className="gradient-text">Services</span>
+            <h1 className="hero-title mt-5">
+              Skills &amp; <span className="serif-accent">services</span>
             </h1>
-            <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+            <p className="hero-sub mt-5">
               A bento grid of core competencies, from full-cycle recruitment and stakeholder management to
               AI-assisted research tools.
             </p>
           </Reveal>
         </div>
+        <Marquee items={stackStrip} accent speed="slow" />
         <WaveDivider />
       </section>
 

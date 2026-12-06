@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Khaled Seifullaha — Curriculum Vitae</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 15mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        font-size: 9.1pt;
+        line-height: 1.3;
+        color: #1d1d1b;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin: 0;
+        padding: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ── Header ── */
+      .head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        padding-bottom: 9px;
+        border-bottom: 2px solid #b08a4f;
+      }
+
+      .name {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 25pt;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.02;
+      }
+
+      .role {
+        margin-top: 3px;
+        font-size: 9.6pt;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #8a6a34;
+      }
+
+      .contact {
+        max-width: 47%;
+        text-align: right;
+        font-size: 8.1pt;
+        line-height: 1.5;
+        color: #444440;
+        overflow-wrap: anywhere;
+      }
+
+      /* ── Sections ── */
+      .section {
+        margin-top: 10px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 6px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 11.2pt;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #1d1d1b;
+      }
+
+      .section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #ded6c6;
+      }
+
+      .summary {
+        color: #3b3b36;
+      }
+
+      /* ── Competencies ── */
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .chip {
+        padding: 2px 8px;
+        border: 1px solid #ddd3c0;
+        border-radius: 10px;
+        font-size: 8.2pt;
+        color: #4a463c;
+        background: #faf8f3;
+      }
+
+      /* ── Experience ── */
+      .job-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .job-title {
+        font-size: 10.2pt;
+        font-weight: 700;
+        color: #1d1d1b;
+      }
+
+      .job-company {
+        font-size: 9.2pt;
+        color: #6a6456;
+      }
+
+      .job-date {
+        font-size: 8.5pt;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #8a6a34;
+        white-space: nowrap;
+      }
+
+      .bullets {
+        margin-top: 4px;
+        padding-left: 14px;
+      }
+
+      .bullets li {
+        margin-bottom: 1.5px;
+        color: #3b3b36;
+      }
+
+      /* ── Education ── */
+      .edu-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 2px 0;
+        border-bottom: 1px dotted #e2dbcd;
+      }
+
+      .edu-row:last-child {
+        border-bottom: 0;
+      }
+
+      .edu-degree {
+        font-weight: 700;
+      }
+
+      .edu-school {
+        color: #555046;
+      }
+
+      .edu-meta {
+        font-size: 8.4pt;
+        color: #6a6456;
+        white-space: nowrap;
+        text-align: right;
+      }
+
+      /* ── Two-column block ── */
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 24px;
+      }
+
+      .plain-list {
+        padding-left: 14px;
+      }
+
+      .plain-list li {
+        margin-bottom: 2px;
+        color: #3b3b36;
+      }
+
+      .tools {
+        color: #3b3b36;
+      }
+
+      .foot {
+        margin-top: 8px;
+        padding-top: 6px;
+        border-top: 1px solid #ded6c6;
+        font-size: 7.8pt;
+        color: #7a7468;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="head">
+      <div>
+        <h1 class="name">Khaled Seifullaha</h1>
+        <p class="role">Executive Talent Specialist</p>
+      </div>
+      <div class="contact">
+        khaledseifullaha@gmail.com<br />
+        +880 1405-710606<br />
+        Pallabi, Mirpur-12, Dhaka, Bangladesh<br />
+        linkedin.com/in/khaled-seifullaha24b763213<br />
+        github.com/khaledseifullaha2-commits
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary">
+        Talent Acquisition and HR professional with practical experience in end-to-end
+        recruitment, candidate sourcing, interview coordination, and HR operations.
+        Combines hands-on recruitment delivery with modern AI-assisted research tools to
+        reduce manual effort and improve hiring efficiency. Familiar with RMG social and
+        environmental compliance standards, structured interviewing, and confidential
+        HR documentation.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Core Competencies</h2>
+      <div class="chips">
+        <span class="chip">End-to-End Recruitment</span>
+        <span class="chip">Candidate Sourcing</span>
+        <span class="chip">Resume Screening</span>
+        <span class="chip">Interview Coordination</span>
+        <span class="chip">Stakeholder Management</span>
+        <span class="chip">ATS &amp; HRIS</span>
+        <span class="chip">HR Documentation</span>
+        <span class="chip">RMG Compliance</span>
+        <span class="chip">AI-Assisted Research</span>
+        <span class="chip">Workflow Automation</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="job-head">
+        <div>
+          <div class="job-title">Executive, Talent Specialist</div>
+          <div class="job-company">Enroute International Limited · Dhaka, Bangladesh</div>
+        </div>
+        <div class="job-date">Apr 2026 — Present</div>
+      </div>
+      <ul class="bullets">
+        <li>
+          Support end-to-end recruitment activities including candidate sourcing, resume
+          screening, interview scheduling, and hiring coordination.
+        </li>
+        <li>
+          Communicate with candidates throughout the recruitment lifecycle to ensure a
+          professional and positive candidate experience.
+        </li>
+        <li>
+          Coordinate with hiring managers and internal stakeholders to facilitate timely,
+          data-backed recruitment decisions.
+        </li>
+        <li>
+          Maintain recruitment records, HR documentation, and candidate databases with
+          accuracy and confidentiality.
+        </li>
+        <li>
+          Champion HR compliance by applying social and environmental compliance standards
+          (RMG) during screening and onboarding.
+        </li>
+        <li>
+          Implement AI-assisted research tools to reduce manual sourcing effort and improve
+          process efficiency.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">MBA — Human Resource Management</div>
+          <div class="edu-school">Jagannath University</div>
+        </div>
+        <div class="edu-meta">Completed Jan 2025<br />CGPA 3.35 / 4.00</div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">BBA — Management</div>
+          <div class="edu-school">Jagannath University</div>
+        </div>
+        <div class="edu-meta">Completed Jan 2024<br />CGPA 3.26 / 4.00</div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">HSC — Commerce</div>
+          <div class="edu-school">BAF Shaheen College, Kurmitola</div>
+        </div>
+        <div class="edu-meta">Completed Jan 2019<br />GPA 4.92 / 5.00</div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">SSC — Commerce</div>
+          <div class="edu-school">Pallabi Mazedul Islam Model High School</div>
+        </div>
+        <div class="edu-meta">Completed Jan 2017<br />GPA 4.23 / 5.00</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cols">
+        <div>
+          <h2 class="section-title">Certifications &amp; Training</h2>
+          <ul class="plain-list">
+            <li>Social &amp; Environmental Compliance for RMG — BKMEA (Feb 2026)</li>
+            <li>HRM Self-Service Workshop — Enblooming Initiative (Jun 2026)</li>
+            <li>Structured Interview Skills Training — Enblooming Initiative (May 2026)</li>
+            <li>Practical AI &amp; Digital Productivity Tools — Enblooming Initiative (Apr 2026)</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="section-title">Tools &amp; Technical Skills</h2>
+          <p class="tools">
+            Microsoft 365 (Outlook, Excel, Word, PowerPoint) · Applicant Tracking Systems
+            (ATS) · HRIS platforms · AI research and prompt engineering · Hermes Agent ·
+            Streamlit · Python automation · Next.js, React &amp; Tailwind CSS · Git &amp;
+            GitHub · Vercel
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Selected Projects</h2>
+      <ul class="bullets">
+        <li>
+          <strong>AI Job Poster Generator</strong> — a live studio that turns a raw job
+          description into a share-ready 1080×1350 recruitment poster in one click, with a
+          zero-API local parser, ten layouts, and one-click PNG export.
+        </li>
+        <li>
+          <strong>HR-TaskFlow</strong> — an Outlook-connected AI task manager and reminder
+          app built with Hermes Agent and Streamlit that keeps recruitment follow-ups from
+          slipping through the cracks.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="cols">
+        <div>
+          <h2 class="section-title">Languages</h2>
+          <p class="tools">Bangla (native) · English (professional)</p>
+        </div>
+        <div>
+          <h2 class="section-title">Availability</h2>
+          <p class="tools">Open to talent acquisition and HR opportunities.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">
+      References available on request · Portfolio: khaledseifullaha.vercel.app
+    </p>
+  </body>
+</html>
