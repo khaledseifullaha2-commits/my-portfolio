@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import WaveDivider from "@/components/WaveDivider";
@@ -12,29 +13,35 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <>
+      {/* ─── Page Header (uses stagger-children — no Reveal inside) ─── */}
       <section className="relative overflow-hidden">
-        <div className="hero-orb hero-orb-1" />
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-24">
-          <Reveal>
-            <p className="section-index">02 / Experience</p>
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
-              My <span className="gradient-text">Journey</span>
+        <div className="hero-orb hero-orb-1" aria-hidden="true" />
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 lg:pt-20">
+          <div className="stagger-children">
+            <p className="section-index">03 / Experience</p>
+            <h1 className="hero-title mt-5">
+              Professional <span className="serif-accent">Journey</span>
             </h1>
-            <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-              A focused, growing career in talent acquisition, currently supporting end-to-end recruitment at
-              Enroute International Limited.
+            <p className="hero-sub mt-5">
+              A focused, growing career in talent acquisition, currently supporting
+              end-to-end recruitment operations at Enroute International Limited.
             </p>
-          </Reveal>
+          </div>
         </div>
         <WaveDivider />
       </section>
 
+      {/* ─── Career Timeline (uses Reveal on scroll) ─── */}
       <section className="section">
         <div className="mx-auto max-w-6xl px-5">
           <SectionHeading index="01" title="Professional Experience" />
-          <div className="timeline">
+          <div className="timeline mt-12">
             {experience.map((job, i) => (
-              <Reveal key={job.role} delay={i * 100} className="timeline-item">
+              <Reveal
+                key={`${job.role}-${i}`}
+                delay={i * 100}
+                className="timeline-item"
+              >
                 <span className="timeline-dot" aria-hidden="true" />
                 <div className="timeline-card">
                   <p className="timeline-date">{job.date}</p>
@@ -53,12 +60,61 @@ export default function ExperiencePage() {
           </div>
         </div>
       </section>
+
+      {/* ─── Multipage Next-Step Navigation ─── */}
+      <section className="section pt-0">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <p className="section-index">Continue Exploring</p>
+            <div className="route-index-grid mt-6">
+              <Link href="/about" className="route-card">
+                <span className="route-card-kicker">
+                  <span>Profile</span>
+                  <span className="route-card-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
+                <div>
+                  <h2 className="route-card-title">Bio &amp; Credentials</h2>
+                  <p className="route-card-desc mt-1.5">
+                    Background, MBA/BBA education, and HR approach.
+                  </p>
+                </div>
+              </Link>
+
+              <Link href="/#projects" className="route-card">
+                <span className="route-card-kicker">
+                  <span>Work</span>
+                  <span className="route-card-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
+                <div>
+                  <h2 className="route-card-title">Selected Work</h2>
+                  <p className="route-card-desc mt-1.5">
+                    Recruitment tools and workflow automation projects.
+                  </p>
+                </div>
+              </Link>
+
+              <Link href="/#contact" className="route-card">
+                <span className="route-card-kicker">
+                  <span>Contact</span>
+                  <span className="route-card-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
+                <div>
+                  <h2 className="route-card-title">Get in Touch</h2>
+                  <p className="route-card-desc mt-1.5">
+                    Direct email, LinkedIn, and GitHub links.
+                  </p>
+                </div>
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
     </>
   );
 }
-{/* Wrong */}
-<div className=".stagger-children">
-
-{/* Right — standalone or combined with Tailwind classes */}
-<div className="stagger-children">
-<div className="timeline mt-12 stagger-children">
