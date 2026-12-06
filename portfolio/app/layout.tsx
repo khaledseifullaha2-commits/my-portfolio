@@ -3,7 +3,9 @@ import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
+import AiAssistant from "@/components/AiAssistant";
 import { site } from "@/data/site";
 
 const fontEditorial = Newsreader({
@@ -79,8 +81,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#faf9f6",
+  colorScheme: "dark",
+  themeColor: "#0e0e0d",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -91,11 +93,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-screen flex flex-col antialiased">
         <ScrollProgress />
+        <CustomCursor />
         <header className="site-header">
           <Navbar />
         </header>
-        <main className="flex-1 pt-24 md:pt-28">{children}</main>
+        <main className="relative z-10 flex-1 pt-16">{children}</main>
         <Footer />
+        <AiAssistant />
       </body>
     </html>
   );
