@@ -56,9 +56,9 @@ export default function ExperiencePage() {
     </>
   );
 }
-{/* Add stagger-children to the parent wrapper — no extra wrapper needed on children */}
+{/* Wrong */}
+<div className=".stagger-children">
+
+{/* Right — standalone or combined with Tailwind classes */}
 <div className="stagger-children">
-  <p>Animates 1st</p>
-  <h1>Animates 2nd</h1>
-  <div>Animates 3rd</div>
-</div>
+<div className="timeline mt-12 stagger-children">
