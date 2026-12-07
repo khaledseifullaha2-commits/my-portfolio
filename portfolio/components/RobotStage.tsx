@@ -42,9 +42,9 @@ const LINES: Record<Trick | "click" | "greet", string[]> = {
   love: ["I already like you.", "You’re hired. For reading this page."],
   click: ["On it! 🚀", "Let’s talk.", "Loading personality… done."],
   greet: [
-    "Hi! I’m T-Bot — ask me about Khaled’s work.",
-    "I know every project here. Go on, quiz me.",
-    "Click me. I do tricks. 🎪",
+    "Welcome! I'm Khaled PA — your guide to this portfolio. I can show you projects, skills, experience, and more!",
+    "Ask me about Khaled's work, skills, or how to get in touch.",
+    "Click me for a fun trick — I'll wave, spin, or say hi! 👋",
   ],
 };
 
@@ -220,7 +220,7 @@ export default function RobotStage({ open, onToggle }: { open: boolean; onToggle
       className={`bot-stage act-${action} ${open ? "is-open" : ""} ${reduced ? "is-still" : ""}`}
     >
       <div className={`bot-bubble ${quip && !open ? "show" : ""}`} aria-hidden="true">
-        <span className="bot-bubble-badge">T-Bot</span>
+        <span className="bot-bubble-badge">Khaled PA</span>
         <p>{quip ?? ""}</p>
         <span className="bot-bubble-tail" />
       </div>
@@ -251,7 +251,7 @@ export default function RobotStage({ open, onToggle }: { open: boolean; onToggle
       </button>
 
       <span className="bot-tag" aria-hidden="true">
-        T-Bot
+        Khaled PA
       </span>
 
       <div className="bot-burst" aria-hidden="true">

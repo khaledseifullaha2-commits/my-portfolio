@@ -7,7 +7,15 @@ import { chatQA, site } from "@/data/site";
 
 type Msg = { from: "bot" | "user"; text: string };
 
-const WELCOME = `Hi! I'm T-Bot, your AI assistant for Khaled's portfolio. Ask me anything about his experience, skills, or how to reach him.`;
+const WELCOME = `Welcome to Khaled's portfolio! I'm **Khaled PA**, your personal AI assistant. 👋
+
+I'll guide you through everything this site has to offer:
+• 🔍 **Explore projects** – See Khaled's work and case studies
+• 💼 **Review skills** – Soft, core, and hard HR skills
+• 📚 **Learn about experience** – From MBA to talent specialization
+• 🤖 **Ask me anything** – Get answers about the portfolio, tools, or recruitment
+
+Feel free to type a question or pick one below to get started!`;
 
 export default function AiAssistant() {
   const [open, setOpen] = useState(false);
@@ -69,8 +77,8 @@ export default function AiAssistant() {
               <Robot />
             </div>
             <div>
-              <p className="ai-name">T-Bot</p>
-              <p className="ai-status">Online · Portfolio Assistant</p>
+              <p className="ai-name">Khaled PA</p>
+              <p className="ai-status">Online · AI Assistant</p>
             </div>
           </div>
           <button className="ai-close" onClick={() => setOpen(false)} aria-label="Close chat">
