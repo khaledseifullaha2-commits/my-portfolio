@@ -97,8 +97,6 @@ export const techFilters: ("All Skills" | TechCategory)[] = [
 
 /** Only tools Khaled actually uses or has shipped with. */
 export const techUniverse: { name: string; category: TechCategory }[] = [
-  { name: "Python", category: "Languages" },
-  { name: "TypeScript", category: "Languages" },
   { name: "JavaScript", category: "Languages" },
   { name: "HTML", category: "Languages" },
   { name: "CSS", category: "Languages" },
@@ -116,7 +114,6 @@ export const techUniverse: { name: string; category: TechCategory }[] = [
   { name: "AI Research Tooling", category: "AI/ML" },
   { name: "Git & GitHub", category: "DevOps" },
   { name: "Vercel", category: "DevOps" },
-  { name: "npm", category: "DevOps" },
   { name: "Candidate Databases", category: "Databases" },
   { name: "ATS Records", category: "Databases" },
   { name: "HRIS Data", category: "Databases" },
@@ -411,8 +408,21 @@ export const stackStrip = [
 
 export const skillsUniverse = [
   {
-    label: "Recruitment Operations",
+    label: "Soft Skills",
     items: [
+      "Communication",
+      "Interpersonal",
+      "Leadership",
+      "Problem-solving",
+      "Adaptability",
+      "Time Management",
+      "Cross-functional collaboration",
+    ],
+  },
+  {
+    label: "Core Skills",
+    items: [
+      "Recruitment Operations",
       "Candidate Sourcing",
       "Resume Screening",
       "Interview Coordination",
@@ -421,20 +431,15 @@ export const skillsUniverse = [
     ],
   },
   {
-    label: "AI Agents & Hermes",
-    items: ["Hermes Agent", "AI Prompt Writing", "AI-Assisted Research", "AI Productivity Tools"],
-  },
-  {
-    label: "Python",
-    items: ["Scrapers & Automation Scripts", "Data Extraction", "Workflow Tooling"],
-  },
-  {
-    label: "Workflow Automation",
-    items: ["Outlook-Connected Workflows", "Reminders & Task Flow", "Process Automation"],
-  },
-  {
-    label: "Frontend",
-    items: ["Next.js", "Tailwind CSS", "HTML & CSS", "Vibe-Coder Prototyping"],
+    label: "Hard Skills",
+    items: [
+      "HR Compliance (RMG)",
+      "Structured Interviewing",
+      "AI Prompt Writing",
+      "HRIS Data Management",
+      "ATS Administration",
+      "HR Analytics",
+    ],
   },
 ];
 
@@ -458,5 +463,25 @@ export const chatQA = [
   {
     q: "How can I reach you?",
     a: "You can email me at khaledseifullaha@gmail.com, call me at +880 1405-710606, or connect with me on LinkedIn. Just visit the Contact page!",
+  },
+  {
+    q: "What are your soft skills?",
+    a: "I have strong communication, interpersonal, leadership, problem-solving, adaptability, time management, and cross‑functional collaboration skills. These help me work effectively with hiring managers, candidates, and cross‑functional teams.",
+  },
+  {
+    q: "What core recruitment skills do you have?",
+    a: "I excel in recruitment operations, candidate sourcing, resume screening, interview coordination, ATS/HRIS management, and hiring facilitation. I can run end‑to‑end recruitment cycles while maintaining compliance and a positive candidate experience.",
+  },
+  {
+    q: "What hard skills do you bring?",
+    a: "I bring HR compliance (RMG), structured interviewing, AI prompt writing, HRIS data management, ATS administration, and HR analytics skills to the table. I’m also certified in RMG compliance, structured interviewing, and AI productivity tools.",
+  },
+  {
+    q: "Can you help me write a resume?",
+    a: "I can give you tips on structure, keywords for ATS, and how to highlight your achievements. I don’t write full resumes, but I can review drafts and suggest improvements.",
+  },
+  {
+    q: "What is RMG compliance?",
+    a: "RMG compliance refers to social and environmental standards for the Ready‑Made Garment industry. I apply this knowledge during screening and onboarding to ensure hiring practices meet ethical and regulatory requirements.",
   },
 ];
