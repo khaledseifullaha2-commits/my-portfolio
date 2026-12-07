@@ -196,7 +196,7 @@ export default function AiAssistant() {
               <span className="pa-intro-bubble-tail" aria-hidden="true" />
               <p className="pa-intro-text">
                 {intro === "greet" ? typed : EXPLORER_QUESTION}
-                <span className="pa-caret" aria-hidden="true" />
+                {intro === "greet" && <span className="pa-caret" aria-hidden="true" />}
               </p>
 
               {intro === "greet" ? (

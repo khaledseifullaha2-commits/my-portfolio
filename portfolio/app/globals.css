@@ -4292,6 +4292,15 @@ section[id] {
   animation: paBotNudge 1.6s ease-in-out infinite;
 }
 
+/* Wink + wave at the same time on the explorer question */
+.pa-intro--explore .rb-arm-r {
+  animation: rbArmWave 1.05s ease-in-out infinite;
+}
+
+.pa-intro--explore .rb-arm-l {
+  animation: rbArmL 4.8s ease-in-out infinite;
+}
+
 @keyframes paBotNudge {
   0%, 100% { transform: rotate(-1.6deg); }
   50% { transform: rotate(1.6deg); }
@@ -4519,6 +4528,18 @@ section[id] {
   .pa-intro-sub { font-size: 0.57rem; letter-spacing: 0.12em; }
 }
 
+/* Short browser windows (laptops / split screen) */
+@media (max-height: 780px) {
+  .pa-intro { padding: 14px 20px; }
+  .pa-intro-stage { width: 168px; height: 168px; margin: 4px 0 0; }
+  .pa-intro-bot-svg { width: 124px; height: 124px; }
+  .pa-intro-bubble { padding: 20px 24px 18px; }
+  .pa-intro-text { font-size: 1.06rem; min-height: 2.9em; }
+  .pa-intro-sub { margin-top: 8px; font-size: 0.55rem; }
+  .pa-intro-actions { margin-top: 15px; }
+  .pa-intro-dots { margin-top: 13px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pa-intro,
   .pa-intro-card,
@@ -4531,6 +4552,7 @@ section[id] {
   .pa-caret,
   .pa-intro--explore .pa-intro-bot-svg,
   .rb-wave .rb-arm-r,
+  .pa-intro--explore .rb-arm-r,
   .rb-tense .rb-arm-r {
     animation: none !important;
   }
