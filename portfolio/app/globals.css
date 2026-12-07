@@ -4123,3 +4123,416 @@ section[id] {
   border-top: 1px solid var(--border-glass);
 }
 
+/* ═════════════════════════════════════════════
+   KHALED PA — FULL-SCREEN INTRODUCTION
+   ═════════════════════════════════════════════ */
+
+.pa-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 28px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(900px 520px at 50% -10%, rgba(201, 164, 107, 0.16), transparent 62%),
+    radial-gradient(720px 420px at 50% 110%, rgba(201, 164, 107, 0.09), transparent 65%),
+    rgba(9, 9, 8, 0.94);
+  backdrop-filter: blur(16px) saturate(115%);
+  animation: paIntroIn 520ms var(--ease-spring) both;
+}
+
+/* Lift the assistant and its intro above the site header */
+.ai-widget {
+  z-index: 210;
+}
+
+.custom-cursor {
+  z-index: 300;
+}
+
+.pa-intro-card {
+  margin: auto 0;
+}
+
+.pa-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(201, 164, 107, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 74%);
+}
+
+@keyframes paIntroIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pa-intro-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: min(660px, 100%);
+  padding: 8px 0 12px;
+  animation: paCardIn 640ms var(--ease-spring) both;
+}
+
+@keyframes paCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.pa-intro-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.pa-intro-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7ee0a8;
+  box-shadow: 0 0 10px rgba(126, 224, 168, 0.85);
+  animation: paDotPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes paDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+/* ─── Bot on stage ─── */
+
+.pa-intro-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 240px;
+  height: 240px;
+  margin: 10px 0 2px;
+}
+
+.pa-intro-halo {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 58%, rgba(201, 164, 107, 0.55), rgba(201, 164, 107, 0.12) 54%, transparent 70%);
+  filter: blur(26px);
+  animation: paHalo 5s ease-in-out infinite;
+}
+
+@keyframes paHalo {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.pa-intro-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.pa-intro-ring-a {
+  inset: 8%;
+  border: 1px solid rgba(201, 164, 107, 0.38);
+  border-top-color: rgba(201, 164, 107, 0.9);
+  animation: paSpin 14s linear infinite;
+}
+
+.pa-intro-ring-b {
+  inset: 20%;
+  border: 1px dashed rgba(201, 164, 107, 0.28);
+  animation: paSpin 22s linear infinite reverse;
+}
+
+@keyframes paSpin {
+  to { transform: rotate(360deg); }
+}
+
+.pa-intro-bot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  animation: paBotFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes paBotFloat {
+  0%, 100% { transform: translateY(3px); }
+  50% { transform: translateY(-7px); }
+}
+
+.pa-intro-bot-svg {
+  width: 172px;
+  height: 172px;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(201, 164, 107, 0.28));
+}
+
+.pa-intro--explore .pa-intro-bot-svg {
+  animation: paBotNudge 1.6s ease-in-out infinite;
+}
+
+@keyframes paBotNudge {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+.pa-intro-spark {
+  position: absolute;
+  font-size: 14px;
+  color: var(--accent-text);
+  opacity: 0.75;
+  animation: paSpark 3.4s ease-in-out infinite;
+}
+
+.pa-intro-spark-a { top: 16%; right: 14%; }
+.pa-intro-spark-b { bottom: 20%; left: 12%; animation-delay: 1.4s; font-size: 10px; }
+
+@keyframes paSpark {
+  0%, 100% { opacity: 0.15; transform: translateY(0) scale(0.85); }
+  50% { opacity: 0.9; transform: translateY(-6px) scale(1.1); }
+}
+
+/* ─── Speech bubble ─── */
+
+.pa-intro-bubble {
+  position: relative;
+  width: 100%;
+  padding: 26px 28px 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)),
+    var(--glass-bg-strong);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(201, 164, 107, 0.06) inset;
+  text-align: center;
+  animation: paBubbleIn 680ms var(--ease-spring) 120ms both;
+}
+
+@keyframes paBubbleIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.pa-intro-bubble-tail {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-left: 1px solid var(--border-strong);
+  border-top: 1px solid var(--border-strong);
+  background: var(--glass-bg-strong);
+  transform: rotate(45deg);
+}
+
+.pa-intro-text {
+  min-height: 3.3em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 2.5vw, 1.5rem);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.pa-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.02em;
+  margin-left: 3px;
+  vertical-align: -0.14em;
+  background: var(--accent-text);
+  animation: paCaret 900ms steps(2, start) infinite;
+}
+
+@keyframes paCaret {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.pa-intro-sub {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.pa-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.pa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 260ms var(--ease-spring), background-color 220ms ease, border-color 220ms ease;
+}
+
+.pa-btn:hover { transform: translateY(-2px); }
+.pa-btn:active { transform: translateY(0) scale(0.985); }
+.pa-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+.pa-btn-primary {
+  background: linear-gradient(140deg, #e7cd9d, var(--accent) 55%, #b98a4e);
+  color: #14110c;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 30px rgba(201, 164, 107, 0.28);
+}
+
+.pa-btn-primary:hover {
+  box-shadow: 0 16px 38px rgba(201, 164, 107, 0.38);
+}
+
+.pa-btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+}
+
+.pa-btn-ghost:hover { background: rgba(255, 255, 255, 0.05); }
+
+.pa-intro-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.pa-intro-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(201, 164, 107, 0.26);
+  transition: transform 300ms var(--ease-spring), background-color 300ms ease;
+}
+
+.pa-intro-dots span.on {
+  background: var(--accent-text);
+  transform: scale(1.35);
+  box-shadow: 0 0 10px rgba(201, 164, 107, 0.7);
+}
+
+/* ─── Corner bot hidden while intro runs ─── */
+
+.bot-stage.is-hidden {
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 320ms ease, transform 380ms var(--ease-spring);
+}
+
+/* ─── Mood line inside the chat ─── */
+
+.pa-mood-line {
+  margin: 0 16px 8px;
+  padding: 9px 13px;
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  background: rgba(201, 164, 107, 0.07);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  color: var(--accent-text);
+}
+
+/* Wave + tension expressions for the intro robot */
+
+.rb-wave .rb-arm-r {
+  animation: rbArmWave 1.05s ease-in-out infinite;
+}
+
+.rb-wave .rb-arm-l {
+  animation: rbArmL 4.8s ease-in-out infinite;
+}
+
+.rb-smile .rb-mouth {
+  opacity: 1;
+  stroke: #7dd3fc;
+}
+
+.rb-tense .rb-mouth {
+  opacity: 0;
+}
+
+.rb-tense .rb-tense-mouth {
+  opacity: 1;
+}
+
+.rb-tense .rb-lid {
+  animation: none;
+  transform: scaleY(0.28) translateY(-1.6px);
+}
+
+.rb-tense .rb-arm-r {
+  animation: rbTenseArm 0.42s ease-in-out infinite;
+}
+
+@keyframes rbTenseArm {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-7deg); }
+}
+
+@media (max-width: 640px) {
+  .pa-intro { padding: 18px 14px; }
+  .pa-intro-card { gap: 2px; }
+  .pa-intro-stage { width: 190px; height: 190px; }
+  .pa-intro-bot-svg { width: 138px; height: 138px; }
+  .pa-intro-bubble { padding: 22px 18px 20px; border-radius: 22px; }
+  .pa-intro-text { min-height: 4.4em; }
+  .pa-btn { min-height: 42px; padding: 0 18px; font-size: 0.82rem; }
+  .pa-intro-sub { font-size: 0.57rem; letter-spacing: 0.12em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-intro,
+  .pa-intro-card,
+  .pa-intro-bubble,
+  .pa-intro-halo,
+  .pa-intro-ring,
+  .pa-intro-bot,
+  .pa-intro-spark,
+  .pa-intro-dot,
+  .pa-caret,
+  .pa-intro--explore .pa-intro-bot-svg,
+  .rb-wave .rb-arm-r,
+  .rb-tense .rb-arm-r {
+    animation: none !important;
+  }
+}
+
