@@ -15,10 +15,11 @@ type NavTarget = { href: string; label: string };
 const GREETINGS = [
   "Hi there! Hope you're having a good day. 👋",
   "I'm Khaled PA — his assistant, guide and part-time comedian.",
-  "Want the tour? I can explain his experience, skills and work.",
+  "I can walk you through his experience, skills and selected work in about a minute.",
+  "Ready? Let's get you oriented.",
 ];
 
-const GREETING_MOODS: RobotMood[] = ["wave", "happy", "wink"];
+const GREETING_MOODS: RobotMood[] = ["wave", "happy", "smile", "wink"];
 
 const EXPLORER_QUESTION =
   "Would you like to explore who Khaled is — or talk to his PA (that's me, waving 👋) about his experience, skills, and projects?";
@@ -38,14 +39,14 @@ const MOOD_LINES: Array<{ mood: RobotMood; text: string }> = [
 const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 
 /* Typewriter isolated in its own component so only this line re-renders */
-function TypeLine({ text, speed = 16 }: { text: string; speed?: number }) {
+function TypeLine({ text, speed = 26 }: { text: string; speed?: number }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     setCount(0);
     let i = 0;
     const id = window.setInterval(() => {
-      i += 2;
+      i += 1;
       setCount(Math.min(i, text.length));
       if (i >= text.length) window.clearInterval(id);
     }, speed);
@@ -77,7 +78,8 @@ export default function AiAssistant() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const navTimer = useRef<number | null>(null);
   const seededRef = useRef(false);
-  const introMood: RobotMood = intro === "explore" ? "wink" : GREETING_MOODS[Math.min(step, 2)];
+  const introMood: RobotMood =
+    intro === "explore" ? "wink" : GREETING_MOODS[Math.min(step, GREETING_MOODS.length - 1)];
 
   const botSay = useCallback((text: string, delay = 520) => {
     setTyping(true);
@@ -87,10 +89,10 @@ export default function AiAssistant() {
     }, delay);
   }, []);
 
-  /* ── Greeting auto-advance (dynamic, so it never feels stuck) ── */
+  /* ── Greeting auto-advance (relaxed, so each line has time to read) ── */
   useEffect(() => {
     if (intro !== "greet") return;
-    const read = Math.max(1800, GREETINGS[step].length * 20 + 800);
+    const read = Math.max(2100, GREETINGS[step].length * 26 + 900);
     const t = window.setTimeout(() => {
       if (step < GREETINGS.length - 1) setStep((s) => s + 1);
       else setIntro("explore");
@@ -253,7 +255,7 @@ export default function AiAssistant() {
 
             <div className="pa-intro-bubble">
               <span className="pa-intro-bubble-tail" aria-hidden="true" />
-              <p className="pa-intro-text">
+              <p className="pa-intro-text" key={intro === "greet" ? step : "explore"}>
                 {intro === "greet" ? <TypeLine text={GREETINGS[step]} /> : EXPLORER_QUESTION}
               </p>
 
