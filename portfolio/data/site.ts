@@ -406,6 +406,17 @@ export const stackStrip = [
   "Microsoft 365",
 ];
 
+export const skillStrip = [
+  "Talent Sourcing",
+  "Resume Screening",
+  "Structured Interviewing",
+  "ATS & HRIS",
+  "RMG Compliance",
+  "HR Analytics",
+  "Stakeholder Management",
+  "AI-Assisted Research",
+];
+
 export const skillsUniverse = [
   {
     label: "Soft Skills",
@@ -446,42 +457,62 @@ export const skillsUniverse = [
 export const chatQA = [
   {
     q: "What do you do?",
-    a: "I'm an Executive Talent Specialist at Enroute International Limited in Dhaka. I handle end-to-end recruitment, from sourcing and screening candidates to coordinating interviews and facilitating hiring decisions. I also use AI-powered tools to make the process faster and smarter.",
+    a: "I'm your guide to Khaled Seifullaha — Executive Talent Specialist at Enroute International Limited in Dhaka. He runs end-to-end recruitment: sourcing, screening, interview coordination and hiring decisions, with AI tools layered in to remove busywork. Let me open his experience page so you can see the scope.",
+    href: "/experience",
+    label: "Experience",
   },
   {
     q: "Where are you based?",
-    a: "I'm based in Pallabi, Mirpur-12, Dhaka, Bangladesh. I work with both local and international hiring needs across multiple industries.",
+    a: "Khaled is based in Pallabi, Mirpur-12, Dhaka, Bangladesh, and works with local and international hiring needs. Opening the contact page so you have the full details.",
+    href: "/contact",
+    label: "Contact",
   },
   {
     q: "What's your education?",
-    a: "I hold an MBA in Human Resource Management and a BBA in Management, both from Jagannath University. I also have certifications in RMG compliance, structured interviewing, and AI productivity tools.",
+    a: "He holds an MBA in Human Resource Management and a BBA in Management, both from Jagannath University, plus certifications in RMG compliance, structured interviewing and AI productivity tools. I'll take you to his profile.",
+    href: "/about",
+    label: "Profile",
   },
   {
     q: "What tools do you use?",
-    a: "I work with Applicant Tracking Systems (ATS), HRIS platforms, Microsoft Office Suite, and AI-assisted research tools. I'm also skilled in AI prompt writing to optimize sourcing workflows, and I'm a vibe coder too! ⚡",
+    a: "ATS and HRIS platforms, Microsoft 365, AI-assisted research and AI prompt writing for sourcing workflows — and he's a vibe coder too. The skills page has the full organogram.",
+    href: "/skills-services",
+    label: "Skills & Services",
   },
   {
     q: "How can I reach you?",
-    a: "You can email me at khaledseifullaha@gmail.com, call me at +880 1405-710606, or connect with me on LinkedIn. Just visit the Contact page!",
+    a: "Email khaledseifullaha@gmail.com, call +880 1405-710606, or connect on LinkedIn. Taking you to the contact page now.",
+    href: "/contact",
+    label: "Contact",
   },
   {
     q: "What are your soft skills?",
-    a: "I have strong communication, interpersonal, leadership, problem-solving, adaptability, time management, and cross‑functional collaboration skills. These help me work effectively with hiring managers, candidates, and cross‑functional teams.",
+    a: "Communication, interpersonal skill, leadership, problem-solving, adaptability, time management and cross-functional collaboration. These are the branches recruiters notice first — I'll show you them on the skills organogram.",
+    href: "/skills-services",
+    label: "Skills & Services",
   },
   {
     q: "What core recruitment skills do you have?",
-    a: "I excel in recruitment operations, candidate sourcing, resume screening, interview coordination, ATS/HRIS management, and hiring facilitation. I can run end‑to‑end recruitment cycles while maintaining compliance and a positive candidate experience.",
+    a: "Recruitment operations, candidate sourcing, resume screening, interview coordination, ATS/HRIS management and hiring facilitation — full-cycle recruitment with compliance and a strong candidate experience. Opening the skills organogram.",
+    href: "/skills-services",
+    label: "Skills & Services",
   },
   {
     q: "What hard skills do you bring?",
-    a: "I bring HR compliance (RMG), structured interviewing, AI prompt writing, HRIS data management, ATS administration, and HR analytics skills to the table. I’m also certified in RMG compliance, structured interviewing, and AI productivity tools.",
+    a: "HR compliance for RMG, structured interviewing, AI prompt writing, HRIS data management, ATS administration and HR analytics. The skills page groups all three branches into one 3D organogram.",
+    href: "/skills-services",
+    label: "Skills & Services",
   },
   {
     q: "Can you help me write a resume?",
-    a: "I can give you tips on structure, keywords for ATS, and how to highlight your achievements. I don’t write full resumes, but I can review drafts and suggest improvements.",
+    a: "He can review structure, ATS keywords and how to frame achievements — not write a full resume, but a solid review. Best route is a direct message through the contact page.",
+    href: "/contact",
+    label: "Contact",
   },
   {
     q: "What is RMG compliance?",
-    a: "RMG compliance refers to social and environmental standards for the Ready‑Made Garment industry. I apply this knowledge during screening and onboarding to ensure hiring practices meet ethical and regulatory requirements.",
+    a: "RMG compliance covers the social and environmental standards of the Ready-Made Garment industry. Khaled applies it during screening and onboarding so hiring stays ethical and audit-ready. His experience page shows where that fits.",
+    href: "/experience",
+    label: "Experience",
   },
 ];

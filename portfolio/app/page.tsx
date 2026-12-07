@@ -6,7 +6,7 @@ import WaveDivider from "@/components/WaveDivider";
 import MagneticButton from "@/components/MagneticButton";
 import RoleTypewriter from "@/components/RoleTypewriter";
 import Milestones from "@/components/Milestones";
-import TechTransmission from "@/components/TechTransmission";
+import SkillsOrganogram from "@/components/SkillsOrganogram";
 import ProjectCover from "@/components/ProjectCover";
 import StatStrip from "@/components/StatStrip";
 import Marquee from "@/components/Marquee";
@@ -377,7 +377,7 @@ export default function HomePage() {
       <StarDivider />
 
       {/* ─── 05 · Capabilities & Stack ─── */}
-      <TechTransmission />
+      <SkillsOrganogram />
 
       <StarDivider />
 

@@ -1,31 +1,31 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Robot, { type RobotMood } from "./Robot";
 import RobotStage from "./RobotStage";
 import { chatQA, site } from "@/data/site";
 
 type Msg = { from: "bot" | "user"; text: string };
 type IntroStage = "greet" | "explore" | "done";
+type NavTarget = { href: string; label: string };
 
 /* ─── Copy ───────────────────────────────────────────────────────────── */
 
 const GREETINGS = [
   "Hi there! Hope you're having a good day. 👋",
-  "I'm Khaled PA — Khaled's personal assistant, guide, and part-time comedian.",
-  "I can walk you through his experience, skills, and selected work in about a minute.",
-  "Ready? Let's get you oriented.",
+  "I'm Khaled PA — his assistant, guide and part-time comedian.",
+  "Want the tour? I can explain his experience, skills and work.",
 ];
 
-const GREETING_MOODS: RobotMood[] = ["wave", "happy", "smile", "wink"];
+const GREETING_MOODS: RobotMood[] = ["wave", "happy", "wink"];
 
 const EXPLORER_QUESTION =
   "Would you like to explore who Khaled is — or talk to his PA (that's me, waving 👋) about his experience, skills, and projects?";
 
 const CHAT_SEED = [
   "Hi there! Hope you're having a good day. 👋",
-  "I'm Khaled PA — Khaled's AI assistant. I know his recruitment background, soft skills, and the projects on this site.",
-  "Ask me anything, or tap one of the questions below to get started.",
+  "I'm Khaled PA. Ask me anything — or pick a question and I'll answer it, then take you to the right page.",
 ];
 
 const MOOD_LINES: Array<{ mood: RobotMood; text: string }> = [
@@ -33,28 +33,53 @@ const MOOD_LINES: Array<{ mood: RobotMood; text: string }> = [
   { mood: "tense", text: "Deadlines? I sweat pixels, but I deliver." },
   { mood: "wink", text: "Wink included at no extra cost. 👋" },
   { mood: "happy", text: "Recruiter mode: friendly, curious, caffeinated." },
-  { mood: "tense", text: "A hiring manager once said 'quick chat'. It was 45 minutes." },
 ];
 
 const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 
+/* Typewriter isolated in its own component so only this line re-renders */
+function TypeLine({ text, speed = 16 }: { text: string; speed?: number }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    setCount(0);
+    let i = 0;
+    const id = window.setInterval(() => {
+      i += 2;
+      setCount(Math.min(i, text.length));
+      if (i >= text.length) window.clearInterval(id);
+    }, speed);
+    return () => window.clearInterval(id);
+  }, [text, speed]);
+
+  return (
+    <>
+      {text.slice(0, count)}
+      <span className="pa-caret" aria-hidden="true" />
+    </>
+  );
+}
+
 /* ─── Component ──────────────────────────────────────────────────────── */
 
 export default function AiAssistant() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [intro, setIntro] = useState<IntroStage>("greet");
   const [step, setStep] = useState(0);
-  const [typed, setTyped] = useState("");
   const [messages, setMessages] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
   const [asked, setAsked] = useState<Set<number>>(new Set());
   const [userText, setUserText] = useState("");
   const [mood, setMood] = useState<RobotMood>("smile");
   const [moodLine, setMoodLine] = useState(MOOD_LINES[0].text);
+  const [navTarget, setNavTarget] = useState<NavTarget | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const introMood: RobotMood = intro === "explore" ? "wink" : GREETING_MOODS[Math.min(step, 3)];
+  const navTimer = useRef<number | null>(null);
+  const seededRef = useRef(false);
+  const introMood: RobotMood = intro === "explore" ? "wink" : GREETING_MOODS[Math.min(step, 2)];
 
-  const botSay = useCallback((text: string, delay = 700) => {
+  const botSay = useCallback((text: string, delay = 520) => {
     setTyping(true);
     window.setTimeout(() => {
       setMessages((prev) => [...prev, { from: "bot", text }]);
@@ -62,32 +87,46 @@ export default function AiAssistant() {
     }, delay);
   }, []);
 
-  /* ── Typewriter for the intro ── */
+  /* ── Greeting auto-advance (dynamic, so it never feels stuck) ── */
   useEffect(() => {
     if (intro !== "greet") return;
-    const full = GREETINGS[step];
-    setTyped("");
-    let i = 0;
-    const id = window.setInterval(() => {
-      i += 1;
-      setTyped(full.slice(0, i));
-      if (i >= full.length) window.clearInterval(id);
-    }, 26);
-    return () => window.clearInterval(id);
-  }, [intro, step]);
-
-  /* ── Auto-advance greetings, then ask the explorer question ── */
-  useEffect(() => {
-    if (intro !== "greet") return;
+    const read = Math.max(1800, GREETINGS[step].length * 20 + 800);
     const t = window.setTimeout(() => {
       if (step < GREETINGS.length - 1) setStep((s) => s + 1);
       else setIntro("explore");
-    }, 4200);
+    }, read);
     return () => window.clearTimeout(t);
   }, [intro, step]);
 
+  /* ── Navigation helper ── */
+  const clearNav = () => {
+    if (navTimer.current) window.clearTimeout(navTimer.current);
+    navTimer.current = null;
+    setNavTarget(null);
+  };
+
+  const goTo = useCallback(
+    (target: NavTarget) => {
+      clearNav();
+      setOpen(false);
+      router.push(target.href);
+      window.scrollTo({ top: 0 });
+    },
+    [router]
+  );
+
+  const scheduleNav = useCallback(
+    (target: NavTarget, delay = 4200) => {
+      clearNav();
+      setNavTarget(target);
+      navTimer.current = window.setTimeout(() => goTo(target), delay);
+    },
+    [goTo]
+  );
+
+  useEffect(() => () => clearNav(), []);
+
   /* ── Chat open/close ── */
-  const seededRef = useRef(false);
   const startChat = useCallback(() => {
     setIntro("done");
     setOpen(true);
@@ -96,7 +135,7 @@ export default function AiAssistant() {
     CHAT_SEED.forEach((text, i) => {
       window.setTimeout(() => {
         setMessages((cur) => [...cur, { from: "bot", text }]);
-      }, 450 + i * 850);
+      }, 350 + i * 650);
     });
   }, []);
 
@@ -109,21 +148,26 @@ export default function AiAssistant() {
     );
   };
 
+  const closeChat = () => {
+    clearNav();
+    setOpen(false);
+  };
+
   /* ── Scroll + keyboard ── */
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-  }, [messages, typing]);
+  }, [messages, typing, navTarget]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (intro === "explore") dismissIntro();
-        setOpen(false);
-      }
+      if (e.key !== "Escape") return;
+      if (navTarget) return clearNav();
+      if (intro !== "done") return dismissIntro();
+      closeChat();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [intro]);
+  }, [intro, navTarget]);
 
   /* ── Mood rotation while chatting ── */
   useEffect(() => {
@@ -137,12 +181,17 @@ export default function AiAssistant() {
     return () => window.clearInterval(id);
   }, [open]);
 
+  const answer = (text: string, href?: string, label?: string) => {
+    botSay(text, 480);
+    if (href && label) scheduleNav({ href, label });
+  };
+
   const ask = (index: number) => {
     const qa = chatQA[index];
     if (!qa || asked.has(index)) return;
     setAsked((prev) => new Set(prev).add(index));
     setMessages((prev) => [...prev, { from: "user", text: qa.q }]);
-    botSay(qa.a);
+    answer(qa.a, qa.href, qa.label);
   };
 
   const submitFreeText = () => {
@@ -150,17 +199,27 @@ export default function AiAssistant() {
     if (!text) return;
     setUserText("");
     setMessages((prev) => [...prev, { from: "user", text }]);
-    const match = chatQA.find((qa) =>
-      text
-        .toLowerCase()
-        .split(/\s+/)
-        .some((word) => word.length > 3 && qa.a.toLowerCase().includes(word))
-    );
-    botSay(
-      match
-        ? match.a
-        : `Good question! I'm still learning that one — try a quick question below, or email ${site.email} directly.`
-    );
+
+    const words = text.toLowerCase().match(/[a-z]{4,}/g) ?? [];
+    let best: (typeof chatQA)[number] | null = null;
+    let bestScore = 0;
+    for (const qa of chatQA) {
+      const haystack = `${qa.q} ${qa.a}`.toLowerCase();
+      const score = words.reduce((n, w) => (haystack.includes(w) ? n + 1 : n), 0);
+      if (score > bestScore) {
+        bestScore = score;
+        best = qa;
+      }
+    }
+
+    if (best && bestScore > 0) {
+      answer(best.a, best.href, best.label);
+    } else {
+      botSay(
+        `Good question! I'm still learning that one — try a quick question below, or email ${site.email} directly.`,
+        480
+      );
+    }
   };
 
   const overlayOpen = intro !== "done";
@@ -195,8 +254,7 @@ export default function AiAssistant() {
             <div className="pa-intro-bubble">
               <span className="pa-intro-bubble-tail" aria-hidden="true" />
               <p className="pa-intro-text">
-                {intro === "greet" ? typed : EXPLORER_QUESTION}
-                {intro === "greet" && <span className="pa-caret" aria-hidden="true" />}
+                {intro === "greet" ? <TypeLine text={GREETINGS[step]} /> : EXPLORER_QUESTION}
               </p>
 
               {intro === "greet" ? (
@@ -238,79 +296,98 @@ export default function AiAssistant() {
         </div>
       )}
 
-      {/* ═══ Chat panel ═══ */}
+      {/* ═══ Full-window chat ═══ */}
       <div
-        className={`ai-chat ${open ? "open" : ""}`}
-        role="dialog"
-        aria-label="AI assistant chat"
+        className={`pa-chat-modal ${open ? "open" : ""}`}
         aria-hidden={!open}
+        onMouseDown={(e) => {
+          if (e.target === e.currentTarget) closeChat();
+        }}
       >
-        <div className="ai-header">
-          <div className="ai-header-info">
-            <div className="ai-avatar">
-              <Robot className="robot-avatar" mood={mood} />
+        <div className={`ai-chat ${open ? "open" : ""}`} role="dialog" aria-label="Khaled PA chat">
+          <div className="ai-header">
+            <div className="ai-header-info">
+              <div className="ai-avatar">
+                <Robot className="robot-avatar" mood={mood} />
+              </div>
+              <div>
+                <p className="ai-name">Khaled PA</p>
+                <p className="ai-status">Online · Portfolio Assistant</p>
+              </div>
             </div>
-            <div>
-              <p className="ai-name">Khaled PA</p>
-              <p className="ai-status">Online · Portfolio Assistant</p>
+            <div className="pa-chat-tools">
+              <span className="pa-mood-line" aria-live="polite">
+                “{moodLine}”
+              </span>
+              <button className="ai-close" onClick={closeChat} aria-label="Close chat">
+                ✕
+              </button>
             </div>
           </div>
-          <button className="ai-close" onClick={() => setOpen(false)} aria-label="Close chat">
-            ✕
-          </button>
-        </div>
 
-        <p className="pa-mood-line" aria-live="polite">
-          <span aria-hidden="true">“</span>
-          {moodLine}
-          <span aria-hidden="true">”</span>
-        </p>
+          <div className="ai-messages" ref={scrollRef}>
+            {messages.length === 0 ? (
+              <div className="ai-msg bot">{CHAT_SEED[0]}</div>
+            ) : (
+              messages.map((m, i) => (
+                <div key={`${i}-${m.from}`} className={`ai-msg ${m.from}`}>
+                  {m.text}
+                </div>
+              ))
+            )}
 
-        <div className="ai-messages" ref={scrollRef}>
-          {messages.length === 0 ? (
-            <div className="ai-msg bot">{CHAT_SEED[0]}</div>
-          ) : (
-            messages.map((m, i) => (
-              <div key={`${i}-${m.from}`} className={`ai-msg ${m.from}`}>
-                {m.text}
+            {typing && (
+              <div className="ai-msg bot">
+                <span className="ai-typing">
+                  <span />
+                  <span />
+                  <span />
+                </span>
               </div>
-            ))
-          )}
-          {typing && (
-            <div className="ai-msg bot">
-              <span className="ai-typing">
-                <span />
-                <span />
-                <span />
-              </span>
-            </div>
-          )}
-        </div>
+            )}
 
-        <div className="ai-questions">
-          {chatQA.map((qa, i) => (
-            <button key={qa.q} className="ai-q-btn" disabled={asked.has(i)} onClick={() => ask(i)}>
-              {qa.q}
+            {navTarget && (
+              <div className="ai-nav-chip">
+                <span>
+                  Taking you to <b>{navTarget.label}</b>…
+                </span>
+                <div className="ai-nav-actions">
+                  <button type="button" onClick={() => goTo(navTarget)}>
+                    Open now →
+                  </button>
+                  <button type="button" className="ghost" onClick={clearNav}>
+                    Stay here
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="ai-questions">
+            {chatQA.map((qa, i) => (
+              <button key={qa.q} className="ai-q-btn" disabled={asked.has(i)} onClick={() => ask(i)}>
+                {qa.q}
+              </button>
+            ))}
+          </div>
+
+          <div className="ai-input-row">
+            <input
+              value={userText}
+              onChange={(e) => setUserText(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && submitFreeText()}
+              placeholder="Ask me anything…"
+              className="ai-input"
+              aria-label="Type a question"
+            />
+            <button onClick={submitFreeText} className="ai-send" aria-label="Send message">
+              ➤
             </button>
-          ))}
-        </div>
-
-        <div className="ai-input-row">
-          <input
-            value={userText}
-            onChange={(e) => setUserText(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && submitFreeText()}
-            placeholder="Ask me anything…"
-            className="ai-input"
-            aria-label="Type a question"
-          />
-          <button onClick={submitFreeText} className="ai-send" aria-label="Send message">
-            ➤
-          </button>
+          </div>
         </div>
       </div>
 
-      <RobotStage open={open} onToggle={() => setOpen((v) => !v)} hidden={overlayOpen} />
+      <RobotStage open={open} onToggle={() => setOpen((v) => !v)} hidden={overlayOpen || open} />
     </div>
   );
 }

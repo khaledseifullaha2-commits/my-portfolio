@@ -3,25 +3,14 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import WaveDivider from "@/components/WaveDivider";
 import MagneticButton from "@/components/MagneticButton";
-import BentoTile from "@/components/BentoTile";
+import SkillsOrganogram from "@/components/SkillsOrganogram";
 import Marquee from "@/components/Marquee";
 import Link from "next/link";
-import { site, bento, services, projects, stackStrip } from "@/data/site";
+import { site, services, projects, skillStrip, stackStrip } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Skills & Services",
   description: `Core competencies, AI tools, and talent research services from ${site.name}, ${site.role}.`,
-};
-
-/* 12-column spans: 8+4 / 4+4+4 / 6+6 */
-const tileSpans: Record<string, number> = {
-  "Talent Acquisition & Candidate Sourcing": 8,
-  "Vibe Coder": 4,
-  "AI-Assisted Research Tools": 4,
-  "Stakeholder Management": 4,
-  "HR Compliance & Documentation": 4,
-  "Technical & Digital Tools": 6,
-  "Professional Skills": 6,
 };
 
 export default function SkillsServicesPage() {
@@ -44,59 +33,23 @@ export default function SkillsServicesPage() {
               Skills &amp; <span className="serif-accent">services</span>
             </h1>
             <p className="hero-sub mt-5">
-              A bento grid of core competencies, from full-cycle recruitment and stakeholder management to
-              AI-assisted research tools.
+              A 3D organogram of the competencies behind the work — soft, core and hard skills, plus
+              the AI-assisted research tools that keep hiring moving.
             </p>
           </Reveal>
         </div>
-        <Marquee items={stackStrip} accent speed="slow" />
+        <Marquee items={skillStrip} accent speed="slow" />
         <WaveDivider />
       </section>
 
-      {/* ─── Bento: Skills ─── */}
-      <section className="section">
-        <div className="mx-auto max-w-6xl px-5">
-          <SectionHeading
-            index="01"
-            title="What I Bring"
-            subtitle="A 12-column bento of the competencies behind the work: sourcing, compliance, tools, and the AI-native habits I lean on daily."
-          />
-          <div className="bento12">
-            {bento.map((card, i) => {
-              const span = tileSpans[card.title] ?? 4;
-              const isHero = card.span;
-              return (
-                <Reveal key={card.title} delay={i * 60} className={`span-${span}`}>
-                  <BentoTile hero={isHero}>
-                    {isHero && <div className="dot-grid" aria-hidden="true" />}
-                    <div>
-                      <span className="bento-icon">{card.icon}</span>
-                      {isHero ? <p className="tile-meta">Core competency</p> : null}
-                      <h3>{card.title}</h3>
-                      <p>{card.text}</p>
-                    </div>
-                    {card.title === "Technical & Digital Tools" ? (
-                      <div className="stack-chips">
-                        {stackStrip.map((t) => (
-                          <span key={t} className="stack-chip">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                  </BentoTile>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* ─── Skills organogram ─── */}
+      <SkillsOrganogram />
 
       {/* ─── Featured Work: case study ─── */}
       <section className="section pt-0">
         <div className="mx-auto max-w-6xl px-5">
           <SectionHeading
-            index="02"
+            index="01"
             title="Featured Work"
             subtitle="One shipped product, built to solve a real recruiting problem and used in Khaled's own workflow."
           />
@@ -147,7 +100,7 @@ export default function SkillsServicesPage() {
       <section className="section pt-0">
         <div className="mx-auto max-w-6xl px-5">
           <SectionHeading
-            index="03"
+            index="02"
             title="How I Can Help"
             subtitle="Clean, focused service offerings for hiring teams, delivered end-to-end."
           />
