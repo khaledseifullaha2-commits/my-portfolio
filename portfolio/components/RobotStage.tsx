@@ -3,11 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Robot, { type RobotMood } from "./Robot";
 
-type Trick = "jump" | "spin" | "dizzy" | "sleep" | "cool" | "wave" | "peek" | "love";
+type Trick = "jump" | "spin" | "dizzy" | "sleep" | "cool" | "wave" | "peek" | "love" | "wink";
 
-type Burst = { id: number; x: number; y: number; rot: number; emoji: string };
-
-const TRICKS: Trick[] = ["jump", "spin", "dizzy", "sleep", "cool", "wave", "peek", "love"];
+const TRICKS: Trick[] = ["jump", "spin", "dizzy", "sleep", "cool", "wave", "peek", "love", "wink"];
 
 const MOODS: Record<Trick, RobotMood> = {
   jump: "happy",
@@ -18,6 +16,7 @@ const MOODS: Record<Trick, RobotMood> = {
   wave: "happy",
   peek: "idle",
   love: "love",
+  wink: "wink",
 };
 
 const DURATIONS: Record<Trick, number> = {
@@ -29,6 +28,7 @@ const DURATIONS: Record<Trick, number> = {
   wave: 1700,
   peek: 1900,
   love: 2800,
+  wink: 1200,
 };
 
 const LINES: Record<Trick | "click" | "greet", string[]> = {
@@ -37,18 +37,17 @@ const LINES: Record<Trick | "click" | "greet", string[]> = {
   dizzy: ["Too many tabs open in my head…", "I definitely did not just do that twice."],
   sleep: ["Just resting my optics. Five more minutes.", "Zzz… I heard that."],
   cool: ["Deal with it. 😎", "Recruiter mode: engaged."],
-  wave: ["Hi! I’m T-Bot. Ask me anything.", "Yo. Need a recruiter?"],
-  peek: ["Psst… down here.", "Don’t mind me. Just peeking."],
-  love: ["I already like you.", "You’re hired. For reading this page."],
-  click: ["On it! 🚀", "Let’s talk.", "Loading personality… done."],
+  wave: ["Hi! I'm Khaled PA. Ask me anything.", "Yo. Need a recruiter?"],
+  peek: ["Psst… down here.", "Don't mind me. Just peeking."],
+  love: ["I already like you.", "You're hired. For reading this page."],
+  wink: ["👋 Hey! Nice to meet you.", "Quick question…", "I'm listening!"],
+  click: ["On it! 🚀", "Let's talk.", "Loading personality… done."],
   greet: [
-    "Welcome! I'm Khaled PA — your guide to this portfolio. I can show you projects, skills, experience, and more!",
-    "Ask me about Khaled's work, skills, or how to get in touch.",
-    "Click me for a fun trick — I'll wave, spin, or say hi! 👋",
+    "Hi! I'm Khaled PA — ask me about Khaled's work.",
+    "I know every project here. Go on, quiz me.",
+    "Click me. I do tricks. 🎪",
   ],
 };
-
-const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 
 export default function RobotStage({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -59,8 +58,12 @@ export default function RobotStage({ open, onToggle }: { open: boolean; onToggle
   const [mood, setMood] = useState<RobotMood>("idle");
   const [action, setAction] = useState<"idle" | Trick>("idle");
   const [quip, setQuip] = useState<string | null>(null);
-  const [bursts, setBursts] = useState<Burst[]>([]);
+  const [bursts, setBursts] = useState<Array<{ id: number; x: number; y: number; rot: number; emoji: string }>>([]);
   const [reduced, setReduced] = useState(false);
+  const [showGreeting, setShowGreeting] = useState(true);
+  const [greetIndex, setGreetIndex] = useState(0);
+  const [showExplorer, setShowExplorer] = useState(false);
+  const [jokeTimer, setJokeTimer] = useState<number | null>(null);
 
   openRef.current = open;
 
@@ -72,21 +75,50 @@ export default function RobotStage({ open, onToggle }: { open: boolean; onToggle
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const say = useCallback((text: string | null, hold = 5200) => {
-    setQuip(text);
-    if (quipTimer.current) window.clearTimeout(quipTimer.current);
-    if (text) {
-      quipTimer.current = window.setTimeout(() => setQuip(null), hold);
-    }
+  useEffect(() => {
+    setShowGreeting(true);
+    setGreetIndex(0);
   }, []);
 
+  useEffect(() => {
+    if (!showGreeting) return;
+    const interval = setInterval(() => {
+      setGreetIndex((i) => (i + 1) % GREETINGS.length);
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [showGreeting]);
+
+  useEffect(() => {
+    if (greetIndex === GREETINGS.length - 1) {
+      const timeout = setTimeout(() => {
+        setShowGreeting(false);
+        setShowExplorer(true);
+      }, 2000);
+      return () => clearTimeout(timeout);
+    }
+  }, [greetIndex]);
+
+  useEffect(() => {
+    if (jokeTimer) window.clearTimeout(jokeTimer);
+    if (open || !showGreeting) {
+      setJokeTimer(window.setTimeout(() => {
+        setQuip(pick(JOKE_LINES));
+      }, 15000));
+    }
+    return () => window.clearTimeout(jokeTimer);
+  }, [open, showGreeting, jokeTimer]);
+
+  // Simple pick
+  const pick = <T>(arr: T[]): T => arr[Math.floor(Math.random * arr.length)];
+
+  // ---- Perform tricks ----
   const perform = useCallback(
     (trick: Trick, force = false) => {
       if (!force && busyRef.current) return;
       busyRef.current = true;
       setAction(trick);
       setMood(MOODS[trick]);
-      say(pick(LINES[trick]), DURATIONS[trick] + 2200);
+      setQuip(pick(LINES[trick]));
 
       if (resetTimer.current) window.clearTimeout(resetTimer.current);
       resetTimer.current = window.setTimeout(() => {
@@ -95,150 +127,80 @@ export default function RobotStage({ open, onToggle }: { open: boolean; onToggle
         busyRef.current = false;
       }, DURATIONS[trick]);
     },
-    [say]
-  );
-
-  const boom = useCallback((emojis: string[], count = 8) => {
-    const stamp = Date.now();
-    const items: Burst[] = Array.from({ length: count }, (_, i) => ({
-      id: stamp + i,
-      x: (Math.random() - 0.5) * 110,
-      y: -30 - Math.random() * 60,
-      rot: (Math.random() - 0.5) * 120,
-      emoji: emojis[i % emojis.length],
-    }));
-    setBursts((prev) => [...prev, ...items]);
-    window.setTimeout(() => {
-      setBursts((prev) => prev.filter((b) => b.id < stamp || b.id > stamp + count));
-    }, 1500);
-  }, []);
-
-  // Random mischief while the chat is closed.
-  useEffect(() => {
-    if (reduced) return;
-    let cancelled = false;
-    let timer: number;
-
-    const schedule = () => {
-      timer = window.setTimeout(() => {
-        if (cancelled) return;
-        if (!openRef.current && !busyRef.current) {
-          const trick = pick(TRICKS);
-          perform(trick);
-          if (trick === "love" || trick === "cool") boom(["💛", "✨"]);
-        }
-        schedule();
-      }, 8500 + Math.random() * 7500);
-    };
-
-    const intro = window.setTimeout(() => {
-      if (!cancelled && !openRef.current) say(pick(LINES.greet), 6500);
-    }, 2200);
-
-    schedule();
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      window.clearTimeout(intro);
-    };
-  }, [reduced, perform, say, boom]);
-
-  // Cursor tracking: eyes follow the pointer, body leans in 3D.
-  useEffect(() => {
-    if (reduced) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    const stage = stageRef.current;
-    if (!stage) return;
-
-    let rect = stage.getBoundingClientRect();
-    let lx = 0;
-    let ly = 0;
-    let queued = false;
-    let raf = 0;
-
-    const measure = () => {
-      rect = stage.getBoundingClientRect();
-    };
-
-    const apply = () => {
-      queued = false;
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const nx = Math.max(-1, Math.min(1, (lx - cx) / 340));
-      const ny = Math.max(-1, Math.min(1, (ly - cy) / 340));
-      stage.style.setProperty("--eye-x", `${(nx * 2.6).toFixed(2)}px`);
-      stage.style.setProperty("--eye-y", `${(ny * 2).toFixed(2)}px`);
-      stage.style.setProperty("--head-r", `${(nx * 4).toFixed(2)}deg`);
-      stage.style.setProperty("--tilt-y", `${(nx * 15).toFixed(2)}deg`);
-      stage.style.setProperty("--tilt-x", `${(-ny * 12).toFixed(2)}deg`);
-    };
-
-    const onMove = (e: MouseEvent) => {
-      lx = e.clientX;
-      ly = e.clientY;
-      if (!queued) {
-        queued = true;
-        raf = requestAnimationFrame(apply);
-      }
-    };
-
-    window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("scroll", measure, { passive: true });
-    window.addEventListener("resize", measure, { passive: true });
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("scroll", measure);
-      window.removeEventListener("resize", measure);
-      cancelAnimationFrame(raf);
-    };
-  }, [reduced]);
-
-  useEffect(() => {
-    if (open) say(null);
-  }, [open, say]);
-
-  useEffect(
-    () => () => {
-      if (resetTimer.current) window.clearTimeout(resetTimer.current);
-      if (quipTimer.current) window.clearTimeout(quipTimer.current);
-    },
     []
   );
 
+  // ---- Click on bot stage ----
   const handleClick = () => {
     onToggle();
     if (!reduced) {
       perform("jump", true);
-      boom(["💛", "✨", "🤖"]);
-      say(pick(LINES.click), 3200);
+      // emit burst
+      const stamp = Date.now();
+      const items = Array.from({ count: 8 }, (_, i) => ({
+        id: stamp + i,
+        x: (Math.random() - 0.5) * 110,
+        y: -30 - Math.random() * 60,
+        rot: (Math.random() - 0.5) * 120,
+        emoji: ["💛", "✨", "🤖"][i],
+      }));
+      // @ts-ignore - simple state update
+      setBursts((prev) => [...prev, ...items]);
+      setQuip(pick(LINES.click));
     }
   };
+
+  // ---- Greeting display ----
+  useEffect(() => {
+    if (showGreeting) {
+      setQuip(GREETINGS[greetIndex]);
+    }
+  }, [showGreeting, greetIndex]);
+
+  useEffect(() => {
+    if (showExplorer) {
+      setQuip(pick(EXPLORER_QUESTIONS));
+      setTimeout(() => {
+        setShowExplorer(false);
+        setOpen(true);
+      }, 5000);
+    }
+  }, [showExplorer]);
 
   return (
     <div
       ref={stageRef}
       className={`bot-stage act-${action} ${open ? "is-open" : ""} ${reduced ? "is-still" : ""}`}
     >
-      <div className={`bot-bubble ${quip && !open ? "show" : ""}`} aria-hidden="true">
-        <span className="bot-bubble-badge">Khaled PA</span>
-        <p>{quip ?? ""}</p>
-        <span className="bot-bubble-tail" />
-      </div>
+      {/* Greeting overlay when still at intro */}
+      {showGreeting && (
+        <div className="bot-bubble ${quip && !open ? "show" : ""}" aria-hidden="true">
+          <span className="bot-bubble-badge">Khaled PA</span>
+          <p>{quip ?? ""}</p>
+          <span className="bot-bubble-tail" />
+        </div>
+      )}
+
+      {/* Explorer question panel */}
+      {showExplorer && (
+        <div className="bot-bubble ${quip && !open ? "show" : ""}" aria-hidden="true">
+          <span className="bot-bubble-badge">Khaled PA</span>
+          <p>{quip ?? ""}</p>
+          <span className="bot-bubble-tail" />
+        </div>
+      )}
 
       <span className="bot-shadow" aria-hidden="true" />
       <span className="bot-halo" aria-hidden="true" />
       <span className="bot-ring bot-ring-1" aria-hidden="true" />
       <span className="bot-ring bot-ring-2" aria-hidden="true" />
-      <span className="bot-zzz" aria-hidden="true">Z</span>
-      <span className="bot-zzz" aria-hidden="true">z</span>
-      <span className="bot-zzz" aria-hidden="true">z</span>
 
       <button
         type="button"
         className="bot-btn"
         onClick={handleClick}
         onMouseEnter={() => !reduced && !busyRef.current && !open && perform("wave")}
-        aria-label={open ? "Close T-Bot, the portfolio assistant" : "Open T-Bot, the portfolio assistant"}
+        aria-label={open ? "Close Khaled PA, the portfolio assistant" : "Open Khaled PA, the portfolio assistant"}
         aria-expanded={open}
       >
         <span className="bot-float">
@@ -250,24 +212,15 @@ export default function RobotStage({ open, onToggle }: { open: boolean; onToggle
         </span>
       </button>
 
-      <span className="bot-tag" aria-hidden="true">
-        Khaled PA
-      </span>
+      <span className="bot-tag" aria-hidden="true">Khaled PA</span>
 
       <div className="bot-burst" aria-hidden="true">
         {bursts.map((b) => (
           <span
             key={b.id}
-            style={
-              {
-                "--bx": `${b.x}px`,
-                "--by": `${b.y}px`,
-                "--br": `${b.rot}deg`,
-              } as React.CSSProperties
-            }
-          >
-            {b.emoji}
-          </span>
+            style={{ "--bx": `${b.x}px`, "--by": `${b.y}px`, "--br": `${b.rot}deg` }}>
+              {b.emoji}
+            </span>
         ))}
       </div>
     </div>
