@@ -5186,3 +5186,412 @@ section[id] {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   DHAKA PRAYER CLOCK — 24/7 live prayer times (calculated on-device)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.prayer-clock-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 22px;
+  align-items: center;
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  padding: 26px 30px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.prayer-clock-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(231, 205, 157, 0.16), rgba(201, 164, 107, 0.06));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.prayer-clock-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.prayer-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.prayer-place-pin {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(201, 164, 107, 0.5);
+  display: grid;
+  place-items: center;
+}
+
+.prayer-place-pin::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: #12110e;
+  border-radius: 50%;
+}
+
+.prayer-tz {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.prayer-clock-time {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 8px 0 4px;
+  font-family: var(--font-mono);
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.prayer-clock-sec {
+  font-size: 1.1rem;
+  color: var(--accent-text);
+}
+
+.prayer-clock-mer {
+  font-size: 0.85rem;
+  color: var(--muted);
+  align-self: center;
+  margin-bottom: 4px;
+}
+
+.prayer-dates {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+}
+
+.prayer-date-sep {
+  color: var(--muted);
+}
+
+.prayer-next {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: right;
+}
+
+.prayer-next-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.prayer-next-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prayer-next-name {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.prayer-next-at {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+.prayer-next-count {
+  margin-top: 10px;
+}
+
+.prayer-next-in {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.prayer-next-digits {
+  font-family: var(--font-mono);
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+
+.prayer-progress {
+  margin-top: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(244, 241, 234, 0.08);
+  overflow: hidden;
+}
+
+.prayer-progress-fill {
+  height: 100%;
+  width: var(--progress, 0%);
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(201, 164, 107, 0.45);
+  transition: width 800ms var(--ease-editorial);
+}
+
+.prayer-next-foot {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.prayer-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.prayer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glass);
+  background: var(--surface);
+  transition: border-color 220ms ease, transform 220ms var(--ease-spring);
+}
+
+.prayer-row.is-next {
+  border-color: var(--accent-border);
+  background: rgba(201, 164, 107, 0.07);
+}
+
+.prayer-row-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--faint);
+}
+
+.prayer-row-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.prayer-row-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--fg);
+  line-height: 1.2;
+}
+
+.prayer-row-arabic {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--accent-text);
+  font-style: normal;
+}
+
+.prayer-row-hint {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.prayer-row-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prayer-row-time {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.prayer-row-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(244, 241, 234, 0.06);
+  color: var(--faint);
+}
+
+.prayer-row-badge.is-next {
+  background: rgba(201, 164, 107, 0.15);
+  color: var(--fg);
+  font-weight: 600;
+  border: 1px solid var(--accent-border);
+}
+
+.hadith-card {
+  position: relative;
+  border: 1px solid var(--border-glass);
+  border-left: 2px solid var(--accent);
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  padding: 26px 28px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.hadith-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(231, 205, 157, 0.12), rgba(201, 164, 107, 0.05));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hadith-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.hadith-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.hadith-grade {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.hadith-body {
+  margin-bottom: 16px;
+}
+
+.hadith-arabic {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 2;
+  color: var(--fg);
+  font-weight: 500;
+  direction: rtl;
+  margin-bottom: 14px;
+}
+
+.hadith-translation {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.hadith-source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.prayer-footnote {
+  margin-top: 18px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+@media (max-width: 700px) {
+  .prayer-clock-card {
+    grid-template-columns: 1fr;
+    padding: 22px 24px;
+  }
+
+  .prayer-next {
+    grid-column: auto;
+    margin-top: 22px;
+    text-align: left;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 18px;
+  }
+
+  .prayer-next-name {
+    font-size: 1.25rem;
+  }
+
+  .prayer-next-digits {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prayer-row {
+    transition: none !important;
+  }
+
+  .prayer-progress-fill {
+    transition: none !important;
+  }
+}
+

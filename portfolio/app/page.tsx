@@ -7,6 +7,7 @@ import MagneticButton from "@/components/MagneticButton";
 import RoleTypewriter from "@/components/RoleTypewriter";
 import Milestones from "@/components/Milestones";
 import SkillsOrganogram from "@/components/SkillsOrganogram";
+import PrayerClock from "@/components/PrayerClock";
 import ProjectCover from "@/components/ProjectCover";
 import StatStrip from "@/components/StatStrip";
 import Marquee from "@/components/Marquee";
@@ -378,6 +379,11 @@ export default function HomePage() {
 
       {/* ─── 05 · Capabilities & Stack ─── */}
       <SkillsOrganogram />
+
+      <StarDivider />
+
+      {/* ─── 05 · Dhaka Prayer Clock ─── */}
+      <PrayerClock />
 
       <StarDivider />
 

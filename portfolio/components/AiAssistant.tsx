@@ -39,7 +39,7 @@ const MOOD_LINES: Array<{ mood: RobotMood; text: string }> = [
 const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 
 /* Typewriter isolated in its own component so only this line re-renders */
-function TypeLine({ text, speed = 26 }: { text: string; speed?: number }) {
+function TypeLine({ text, speed = 48 }: { text: string; speed?: number }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -89,12 +89,13 @@ export default function AiAssistant() {
     }, delay);
   }, []);
 
-  /* ── Greeting auto-advance (relaxed, so each line has time to read) ── */
+  /* ── Greeting auto-advance (slow, unhurried — each line has time to land) ── */
   useEffect(() => {
     if (intro !== "greet") return;
-    const read = Math.max(2100, GREETINGS[step].length * 26 + 900);
+    const isLast = step === GREETINGS.length - 1;
+    const read = Math.max(3600, GREETINGS[step].length * 40 + 1400) + (isLast ? 600 : 0);
     const t = window.setTimeout(() => {
-      if (step < GREETINGS.length - 1) setStep((s) => s + 1);
+      if (!isLast) setStep((s) => s + 1);
       else setIntro("explore");
     }, read);
     return () => window.clearTimeout(t);
