@@ -54,9 +54,9 @@ h1,h2,p{margin:0}
 </div></div>
 <div class="reply tag" role="status" aria-live="polite"></div>
 <form class="ask tag"><label class="sr" for="q">Ask about Khaled, or paste a job ad</label><input id="q" autocomplete="off" maxlength="4000" placeholder="Ask, and the needle finds it"><button>Ask</button></form>
-<script src="agent.js"></script><script src="stitch.js"></script>
+<script src="agent.js"></script><script src="stitch.js"></script><script src="face.js"></script>
 <script>{
-addEventListener("error",e=>document.title="ERR "+e.message);addEventListener("unhandledrejection",e=>document.title="REJ "+(e.reason?.stack||e.reason));
+addEventListener("error",e=>document.title="ERR "+e.message);addEventListener("unhandledrejection",e=>document.title="REJ "+(String(e.reason).slice(0,120)));
 const $=s=>document.querySelector(s),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,N=4;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const T=(key,thread,cloth,row,len,gap,thick,puff)=>({key:typeof key=="string"?hex(key):key,thread,cloth:hex(cloth),row,len,gap,thick,puff});
@@ -108,7 +108,7 @@ async function build(){
  run.style.height=vh+vw*(N-1)*(tall?1.6:1)+"px";
  document.querySelectorAll(".panel").forEach((e,i)=>{e.style.left=i*vw+"px";const t=e.querySelector("[data-at]");if(t)t.style.cssText=tall?"left:20px;right:20px;bottom:92px":i==3?"right:6vw;bottom:15vh;width:330px":"right:6vw;top:52%;width:"+(i==1?330:320)+"px"});
  await Promise.all([document.fonts.load("800 90px Baloo"),document.fonts.load("400 17px Hind")]);
- const im=new Image;im.src="f/khaled.png";await im.decode();
+ const im=new Image;im.src=FACE;await im.decode();
  const fc=document.createElement("canvas");fc.width=520;fc.height=640;const fg=fc.getContext("2d",{willReadFrequently:true});fg.drawImage(im,0,0);const fd=fg.getImageData(0,0,520,640);for(let i=0;i<fd.data.length;i+=4)if(fd.data[i]+fd.data[i+1]+fd.data[i+2]<8)fd.data[i+3]=0;fg.putImageData(fd,0,0);
  const W=Math.ceil(pw*N),H=Math.round(ph),c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingEnabled=false;draw(g,fc);const px=g.getImageData(0,0,W,H);
  const msg={px:px.data,W,H,pal};let r;
