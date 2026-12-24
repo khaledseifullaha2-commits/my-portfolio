@@ -15,7 +15,7 @@ form output{grid-column:1/-1;font-size:17px;padding-top:7px;min-height:32px;colo
 .wall{flex:1;position:relative;overflow:hidden}
 .row{position:absolute;left:0;top:0;width:100%;overflow:hidden;border-bottom:1px solid var(--ink);background:#fff;transition:background .35s;cursor:pointer;display:block;padding:0;border-width:0 0 1px;text-align:left;color:inherit}
 .row b{position:absolute;left:0;top:0;font:800 100px/1 Any;white-space:nowrap;transform-origin:0 0;display:block}
-.row.hit{background:var(--hot)}.row.no{background:#fff}.row.no b{color:transparent;-webkit-text-stroke:1.6px var(--ink);paint-order:stroke}
+.row.hit{background:var(--hot)}.row.no{background:#fff}.row.no b{color:#fff;-webkit-text-stroke:3.4px var(--ink);paint-order:stroke fill}
 .row small{position:absolute;left:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);bottom:5px;font:400 16px/1.4 Hind,system-ui,sans-serif;opacity:0;transition:opacity .3s .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.show small{opacity:1}
 .work{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4vw;align-items:center;padding:3vh 5vw;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;color:var(--ink)}
@@ -46,7 +46,7 @@ function fit(text){q=text;hits=new Set;extra.forEach(r=>r.e.remove());extra=[];c
  if(/\?\s*$|^(does|do|is|are|what|how|can|where|who|why|has|did|which)\b/i.test(v)){const a=Agent.answer(v)??Agent.dontKnow();out.textContent=a.text;rows.forEach(r=>{if(a.cites.includes(r.c)&&r.base<2)hits.add(r)})}
  else{rows.forEach(r=>{if(r.re.test(v))hits.add(r)});const f=Agent.checkFit(v+" recruitment screening");const no=(f.fit?.no??[]).slice(0,4);extra=no.map(t=>({t:"No "+t.toLowerCase(),no:true,w:4.6,h:0,v:0,base:1}));extra.forEach(r=>mount(r,"no"));
   if(f.fit?.years){hits.add(rows.at(-1))}
-  const n=hits.size;out.textContent=n||no.length?`${n} line${n==1?"":"s"} of the CV fit${n==1?"s":""} this.${no.length?` ${no.length} thing${no.length==1?" isn't":"s aren't"} on it, and it says so.`:""} ${f.fit?.years??""}`:"Nothing on the CV speaks to that. Khaled would rather say so than pretend."}
+  const n=hits.size-(f.fit?.years?1:0);out.textContent=n||no.length?`${n} line${n==1?"":"s"} of the CV fit${n==1?"s":""} this.${no.length?` ${no.length} thing${no.length==1?" isn't":"s aren't"} on it, and it says so.`:""} ${f.fit?.years??""}`:"Nothing on the CV speaks to that. Khaled would rather say so than pretend."}
  const role=v.replace(/^(an?|the|some|my)\s+/i,"").replace(/\?.*$/,"").split(/\bfor\b|\bwho\b|\bwith\b|[,.]/)[0].trim().slice(0,34);if(!/^(does|what|how|is|can|why|who|where)/i.test(role)&&role)$(".poster strong").textContent=role;weigh()}
 function size(){W=wall.clientWidth;H=wall.clientHeight;[...rows,...extra].forEach(measure)}
 let last=0;
