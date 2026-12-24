@@ -50,7 +50,7 @@ const SAMPLE = {
       ],
     },
   ],
-  emails: "farhana@enroute.com.bd, support@enroute.com.bd",
+  emails: "jobs@example.com",
   logoText: "Enroute",
   logoImage: "",
   logoPreset: "enroute",
@@ -1309,7 +1309,7 @@ export default function App() {
                   type="text"
                   value={form.emails}
                   onChange={(e) => set("emails", e.target.value)}
-                  placeholder="farhana@enroute.com.bd, support@enroute.com.bd"
+                  placeholder="jobs@example.com"
                   className={inputClass}
                 />
                 <p className="jp-hint">Comma-separated. Shown in the CTA and PLEASE NOTE footer.</p>

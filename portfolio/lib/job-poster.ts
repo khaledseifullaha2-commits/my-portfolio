@@ -29,7 +29,7 @@ export const EMPTY_JOB: ExtractedJob = {
 
 /* ──────────────────────────── Gemini (Google AI Studio) ──────────────────────────── */
 
-export const DEFAULT_GEMINI_MODEL = "gemini-2.0-flash";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 /** The strict system instruction applied to every Gemini extraction. */
 export const EXTRACTION_SYSTEM_PROMPT = `You are a job-posting data extraction engine.

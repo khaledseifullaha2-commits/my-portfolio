@@ -96,7 +96,7 @@ project with no unrelated folders inside.
   Sections render in order on the poster in both the 2-column and stacked
   layouts, and the AI parser still fills the first two sections as before.
 - **Clean footer** — a "PLEASE NOTE" notice box with the submission emails
-  (e.g. `farhana@enroute.com.bd`, `support@enroute.com.bd`) and the
+  (e.g. `jobs@example.com`) and the
   instruction "Please mention the position applied for in the subject line."
   No placeholder names (no "Khaled Seifullaha", no "AI-Powered Recruitment").
 - **Export** — `html-to-image` captures the canvas at full 1080×1350 as a

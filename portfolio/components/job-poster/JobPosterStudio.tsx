@@ -5,7 +5,7 @@ import { toPng } from "html-to-image";
 import { Download, FileText, Loader2, Mail, RotateCcw, Sparkles, Trash2, Wand2 } from "lucide-react";
 import PosterCanvas, { POSTER_HEIGHT, POSTER_WIDTH } from "./PosterCanvas";
 import { EMPTY_JOB, extractJob, SAMPLE_JD, type ExtractedJob } from "@/lib/job-poster";
-import { site } from "@/data/site";
+import { me } from "@/data/cv";
 
 const inputClass =
   "w-full rounded-xl border border-border-glass bg-surface-2 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-accent focus:bg-tint";
@@ -340,7 +340,7 @@ export default function JobPosterStudio() {
                   transformOrigin: "top left",
                 }}
               >
-                <PosterCanvas ref={posterRef} data={posterData} brandName={site.name} brandEmail={site.email} />
+                <PosterCanvas ref={posterRef} data={posterData} brandName={me.name} brandEmail={me.email} />
               </div>
             </div>
           </div>
