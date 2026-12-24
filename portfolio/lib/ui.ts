@@ -1,5 +1,5 @@
 /** Page behaviour. Plain DOM code: the HTML is complete without it. */
-import { answer, checkFit, dontKnow, FIT, starters, type Reply } from "./agent";
+import { answer, checkFit, dontKnow, FIT, LONG, starters, type Reply } from "./agent";
 import { me, type LineId } from "../data/cv";
 import { hm, prayers } from "./prayer";
 
@@ -30,6 +30,7 @@ export function mount() {
   const chips = $("[data-chips]", desk)!;
   const face = $(".who .face", desk)!;
   let busy = false;
+  const past: { q: string; a: string }[] = [{ q: starters[0], a: answer(starters[0])!.text }];
   let marking: ReturnType<typeof setTimeout>[] = [];
 
   /** Mark the quoted lines, one after another, and bring the first into view. */
@@ -54,17 +55,26 @@ export function mount() {
   const show = (box: HTMLElement, q: string, r: Reply) => {
     box.replaceChildren(el("p", "", r.text));
     if (r.fit) {
-      const row = (title: string, items: string[], cls: string) => {
+      const row = (title: string, items: { label: string; cites?: LineId[] }[], cls: string) => {
         if (!items.length) return;
         const d = el("div", `fit ${cls}`);
         d.append(el("h3", "", title));
         const ul = el("ul");
-        ul.append(...items.map((t) => el("li", "", t)));
+        ul.append(...items.map((t) => {
+          const li = el("li");
+          if (!t.cites) { li.textContent = t.label; return li; }
+          const b = el("button", "", t.label);
+          b.type = "button";
+          b.title = "Show the line on the CV";
+          b.addEventListener("click", () => cite(t.cites!, !wide()), { signal });
+          li.append(b);
+          return li;
+        }));
         d.append(ul);
         box.append(d);
       };
-      row("On the CV", r.fit.yes.map((v) => v.label), "yes");
-      row("Not on the CV", r.fit.no, "no");
+      row("On the CV", r.fit.yes, "yes");
+      row("Not on the CV", r.fit.no.map((label) => ({ label })), "no");
       if (r.fit.years) box.append(el("p", "", r.fit.years));
     }
     const acts = el("div", "acts");
@@ -83,6 +93,7 @@ export function mount() {
       acts.append(a);
     }
     if (acts.childElementCount) box.append(acts);
+    if (r.ai) box.append(el("small", "", "Written by AI from the marked lines. Check them before you rely on it."));
     setChips([...(r.next ?? [starters[1], starters[2]]), FIT].filter((v, i, l) => v !== q && l.indexOf(v) === i).slice(0, 4));
     cite(r.cites);
     log.scrollTo({ top: log.scrollHeight, behavior: smooth });
@@ -111,19 +122,24 @@ export function mount() {
     if (!wide() || desk.getBoundingClientRect().top > 80) turn.scrollIntoView({ block: wide() ? "center" : "start", behavior: smooth });
     log.scrollTo({ top: log.scrollHeight, behavior: smooth });
 
-    let r = q.length > 260 ? checkFit(q) : answer(q);
+    const smart = desk.dataset.ai === "1";
+    let r = answer(q, smart);
     if (r) await new Promise((ok) => later(() => ok(0), calm ? 0 : 420));
-    else if (desk.dataset.ai === "1") {
+    else if (smart) {
+      // The scripted answer is the safety net whenever the AI can't be used.
+      const spare = q.length > LONG ? checkFit(q) : answer(q);
       try {
-        const res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q }), signal: AbortSignal.timeout(12_000) });
-        r = res.ok ? ((await res.json()).reply as Reply) : { ...dontKnow(), text: "I can't work that one out just now. The common questions still work, and Khaled can answer this himself." };
+        const res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q, past: past.slice(-3) }), signal: AbortSignal.timeout(16_000) });
+        r = res.ok ? ((await res.json()).reply as Reply) : spare ?? { ...dontKnow(), text: "I can't work that one out just now. The common questions still work, and Khaled can answer this himself." };
       } catch {
-        r = { ...dontKnow(), text: "I couldn't connect to answer that. The common questions still work, and Khaled can answer this himself." };
+        r = spare ?? { ...dontKnow(), text: "I couldn't connect to answer that. The common questions still work, and Khaled can answer this himself." };
       }
     }
     if (signal.aborted) return;
     box.classList.remove("wait");
-    show(box, q, r ?? dontKnow());
+    r ??= dontKnow();
+    show(box, q, r);
+    past.push({ q: q.slice(0, 300), a: r.text });
     busy = false;
   };
 

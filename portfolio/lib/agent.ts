@@ -13,6 +13,8 @@ export type Reply = {
   handover?: boolean;
   link?: { href: string; label: string };
   next?: string[];
+  /** Written by the AI service, then checked by verify(). */
+  ai?: boolean;
   fit?: { yes: { label: string; cites: LineId[] }[]; no: string[]; years?: string };
 };
 
@@ -32,6 +34,8 @@ export const starters = [
   "What has he built?",
   "Does he know SAP?",
 ];
+/** Longer than this is read as a pasted job ad. */
+export const LONG = 260;
 export const FIT = "Check him against a job ad";
 
 type Topic = {
@@ -137,7 +141,7 @@ const topics: Topic[] = [
     id: "code",
     k: ["code", "coding", "coder", "programmer", "programming", "developer", "engineer", "technical", "vibe coder", "software"],
     a: () => "He builds with AI coding tools rather than as a trained programmer. The poster tool is live, so you can judge the result yourself.",
-    cites: ["t2", "p1"],
+    cites: ["t3", "p1"],
     link: { href: "/job-poster", label: "Try the poster tool" },
     next: ["What has he built?"],
   },
@@ -215,17 +219,19 @@ const norm = (s: string) =>
 const has = (hay: string, phrase: string) => hay.includes(` ${phrase} `);
 
 function best(q: string) {
+  let hit: string[] = [];
   let top: Topic | null = null;
   let score = 0;
   for (const t of topics) {
     let s = 0;
-    for (const k of t.k) if (has(q, k)) s += 1 + (k.split(" ").length - 1) * 1.6;
+    const found = t.k.filter((k) => has(q, k));
+    for (const k of found) s += 1 + (k.split(" ").length - 1) * 1.6;
     // Private matters win ties: "what salary for his current role" is about salary.
     if (s && t.id === "private") s += 2;
     if (s && (t.id === "hello" || t.id === "thanks")) s -= 0.8;
-    if (s > score) { score = s; top = t; }
+    if (s > score) { score = s; top = t; hit = found; }
   }
-  return { top, score };
+  return { top, score, hit };
 }
 
 /* ── Known skills: what a job ad may ask for, and where the CV shows it ── */
@@ -264,17 +270,20 @@ const missing: [string, RegExp][] = [
   ["Java", /\bjava\b/i], ["PHP", /\bphp\b/i], ["Figma", /\bfigma\b/i], ["Photoshop", /photoshop/i],
 ];
 
+function yearsLine(ad: string) {
+  const y = ad.match(/(\d{1,2})\s*(?:\+|(?:-|–|to)\s*\d{1,2})?\s*\+?\s*(?:years?|yrs?)/i);
+  const asked = y ? Number(y[1]) : 0;
+  if (!asked) return undefined;
+  const short = asked * 12 > monthsInRole();
+  return `The ad asks for ${asked} year${asked === 1 ? "" : "s"}. He has ${tenure()} in recruitment${short ? ", so that's short" : ""}.`;
+}
+
 export function checkFit(ad: string): Reply {
   const yes = vocab.filter(([, r]) => r.test(ad)).map(([label, , cites]) => ({ label, cites }));
   const no = missing.filter(([, r]) => r.test(ad)).map(([label]) => label);
-  const y = ad.match(/(\d{1,2})\s*(?:\+|(?:-|–|to)\s*\d{1,2})?\s*\+?\s*(?:years?|yrs?)/i);
+  const years = yearsLine(ad);
   if (yes.length + no.length < 2)
     return { text: "I couldn't find enough in that to compare. Paste the part of the ad that lists duties and requirements.", cites: [], known: false };
-  const asked = y ? Number(y[1]) : 0;
-  const short = asked * 12 > monthsInRole();
-  const years = asked
-    ? `The ad asks for ${asked} year${asked === 1 ? "" : "s"}. He has ${tenure()} in recruitment${short ? ", so that's short" : ""}.`
-    : undefined;
   return {
     text: `I found ${yes.length + no.length} things in the ad I can check. ${yes.length} ${yes.length === 1 ? "is" : "are"} on the CV${no.length ? `, ${no.length} ${no.length === 1 ? "isn't" : "aren't"}` : ""}.`,
     cites: [...new Set(yes.flatMap((v) => v.cites))].slice(0, 8),
@@ -289,38 +298,72 @@ export const dontKnow = (): Reply => ({
   cites: [], known: false, handover: true, next: starters.slice(0, 2),
 });
 
-/** Returns null when unsure, so the caller can try the AI or say it doesn't know. */
-export function answer(question: string): Reply | null {
+const ready = new Set([...starters, ...topics.flatMap((t) => t.next ?? [])]);
+const filler = new Set("a an the is are was does do did has have he his him khaled seifullaha what which how who where when why can could would will to of in on at for with and any about me tell please there i you your".split(" "));
+
+/**
+ * Returns null when unsure, so the caller can try the AI or say it doesn't know.
+ * With `strict`, it also returns null unless the question is almost exactly one
+ * it has a checked answer for. That is used when the AI is on.
+ */
+export function answer(question: string, strict = false): Reply | null {
   const raw = question.trim();
-  if (raw.length > 260) return checkFit(raw);
+  if (raw.length > LONG) return strict ? null : checkFit(raw);
   const q = norm(raw);
+  const sure = (words: string[]) => {
+    if (!strict || ready.has(raw)) return true;
+    if (/[^\u0000-\u024f\u2010-\u2027]/.test(raw) || /\b(then|that|those|these|it|this|more|also|else|compare\w*|versus|vs|before|after|than|if|but|or|because)\b/i.test(raw)) return false;
+    const content = q.trim().split(" ").filter((w) => !filler.has(w));
+    const known = new Set(words.flatMap((w) => w.split(" ")));
+    return content.filter((w) => known.has(w)).length >= content.length * 0.7;
+  };
 
   // "Does he know X?" gets a straight yes or no from the CV.
   const ask = /\b(know|knows|use|uses|used|using|familiar|proficien\w*|experience (?:with|in)|worked with|good (?:at|with)|speaks?|has)\b/i.test(raw);
   if (ask) {
     const no = missing.find(([, r]) => r.test(raw));
-    if (no) return { text: `${no[0]} isn't on the CV, so I can't say he has it. Ask him, in case the CV is behind.`, cites: [], known: true, handover: true, next: ["What tools does he use?", FIT] };
+    if (no && (!strict || raw.split(" ").length < 7)) return { text: `${no[0]} isn't on the CV, so I can't say he has it. Ask him, in case the CV is behind.`, cites: [], known: true, handover: true, next: ["What tools does he use?", FIT] };
     const line = (["t1", "t2"] as const).find((id) =>
       cv[id].split(/[,()]/).some((p) => { const w = p.replace(/\.$/, "").trim().toLowerCase(); return w.length > 1 && (has(q, w) || (w.startsWith("python") && has(q, "python"))); }));
-    if (line) return { text: "Yes, it's on the CV under tools. The CV doesn't give a level, so ask him for an example.", cites: [line], known: true, next: ["What has he built?", FIT] };
+    if (line && (!strict || raw.split(" ").length < 6)) return { text: "Yes, it's on the CV under tools. The CV doesn't give a level, so ask him for an example.", cites: [line], known: true, next: ["What has he built?", FIT] };
   }
 
-  const { top, score } = best(q);
+  const { top, score, hit } = best(q);
   // One short keyword in a long question is a weak match: leave it to the AI.
   const words = q.trim().split(" ").length;
   if (!top || score < (words > 9 ? 2 : 1)) return null;
+  // Private questions always stop here and are never sent on.
+  if (top.id !== "private" && !sure(hit)) return null;
   return { text: top.a(), cites: top.cites ?? [], known: top.known ?? true, handover: top.handover, link: top.link, next: top.next };
 }
 
-/** Last guard on an AI answer: real citations, no invented numbers or links. */
-export function verify(x: unknown): Reply | null {
-  const o = x as { known?: unknown; answer?: unknown; cites?: unknown } | null;
-  if (!o || o.known !== true || typeof o.answer !== "string" || !Array.isArray(o.cites)) return null;
-  const text = o.answer.trim();
-  const cites = [...new Set(o.cites)].filter((c): c is LineId => typeof c === "string" && Object.hasOwn(cv, c)).slice(0, 5);
-  if (!text || text.length > 480 || !cites.length || /https?:|www\.|[<>]/i.test(text)) return null;
+/** Last guard on an AI answer: real citations, no invented numbers, names or links. */
+export function verify(x: unknown, question = "", job = false): Reply | null {
+  const o = x as { known?: unknown; answer?: unknown; cites?: unknown; match?: unknown; gaps?: unknown } | null;
+  if (!o || o.known !== true || typeof o.answer !== "string") return null;
+  const lines = (v: unknown) => (Array.isArray(v) ? [...new Set(v)].filter((c): c is LineId => typeof c === "string" && Object.hasOwn(cv, c)) : []);
   const latin = (s: string) => s.replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)));
-  const allowed = new Set<string>((latin(cites.map((c) => cv[c]).join(" ")).match(/\d+(?:\.\d+)?/g) ?? [] as string[]).concat(String(monthsInRole())));
-  if ((latin(text).match(/\d+(?:\.\d+)?/g) ?? []).some((n) => !allowed.has(n))) return null;
-  return { text, cites, known: true };
+  const digits = (s: string): string[] => latin(s).match(/\d+(?:\.\d+)?/g) ?? [];
+  const bad = (s: string) => /https?:|www\.|[<>]/i.test(s);
+
+  const text = o.answer.trim();
+  let cites = lines(o.cites).slice(0, 5);
+  let fit: Reply["fit"];
+  if (job) {
+    const short = (s: unknown): s is string => typeof s === "string" && s.trim().length > 1 && s.length <= 90 && !bad(s) && digits(s).every((n) => digits(question).includes(n));
+    const yes = (Array.isArray(o.match) ? o.match : []).map((m) => ({ label: m?.need, cites: lines(m?.cites) })).filter((m): m is { label: string; cites: LineId[] } => short(m.label) && m.cites.length > 0).slice(0, 10);
+    const no = (Array.isArray(o.gaps) ? o.gaps : []).filter(short).slice(0, 10);
+    if (!yes.length && !no.length) return null;
+    fit = { yes, no, years: yearsLine(question) };
+    cites = [...new Set([...cites, ...yes.flatMap((v) => v.cites)])].slice(0, 8);
+  }
+  if (!text || text.length > 520 || bad(text) || (!cites.length && !fit)) return null;
+
+  // Every number must be in a quoted line, in the question, or be the months in the role.
+  const numbers = new Set([...digits(cites.map((c) => cv[c]).join(" ")), ...digits(question), String(monthsInRole())]);
+  if (digits(text).some((n) => !numbers.has(n))) return null;
+  // Every name in mid-sentence must be on the CV or in the question.
+  const known = `${Object.values(cv).join(" ")} ${question} CV HR AI PA Khaled Seifullaha`.toLowerCase();
+  if ((text.match(/(?<=[a-z,] )[A-Z][A-Za-z]+/g) ?? []).some((n) => !known.includes(n.toLowerCase()))) return null;
+  return { text, cites, known: true, ai: true, handover: job || undefined, fit };
 }

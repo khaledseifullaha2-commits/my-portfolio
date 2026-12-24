@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { allow, sameSite } from "@/lib/limit";
+import { allowedHere } from "@/lib/model";
 import { extractJob, extractWithGemini, DEFAULT_GEMINI_MODEL } from "@/lib/job-poster";
 
 export const runtime = "nodejs";
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
 
   const apiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_API_KEY;
   // Over the limit, or called from outside the site: the built-in parser still answers.
-  if (!apiKey || !sameSite(req) || !allow(req, "poster", { burst: 8, day: 30, all: 150 })) {
+  if (!apiKey || !sameSite(req) || !allowedHere({ regional: process.env.GEMINI_PAID !== "1" }, req) || !allow(req, "poster", { burst: 8, day: 30, all: 150 })) {
     return NextResponse.json({ data: local, source: "local" as const });
   }
 

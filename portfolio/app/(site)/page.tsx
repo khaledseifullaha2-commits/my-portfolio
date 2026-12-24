@@ -4,9 +4,10 @@ import Mount from "@/components/Mount";
 import { cv, me, principles, sheet, type LineId } from "@/data/cv";
 import { hadith } from "@/data/hadith";
 import { answer, FIT, starters } from "@/lib/agent";
+import { model } from "@/lib/model";
 
 const wa = `https://wa.me/${me.whatsapp}`;
-const aiOn = Boolean(process.env.GEMINI_API_KEY ?? process.env.GOOGLE_API_KEY);
+const ai = model();
 const first = answer(starters[0])!;
 
 const Line = ({ id }: { id: LineId }) => (
@@ -45,13 +46,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="desk" id="ask" data-ai={aiOn ? "1" : "0"} aria-labelledby="ask-h">
+        <section className="desk" id="ask" data-ai={ai ? "1" : "0"} aria-labelledby="ask-h">
           <div className="chat">
             <div className="who">
               <Face size={52} />
               <div>
                 <h2 id="ask-h">Khaled PA</h2>
-                <p>An automated assistant, not Khaled. It answers from this CV and marks the line it used.</p>
+                <p>{ai ? "An AI assistant" : "An automated assistant"}, not Khaled. It answers from this CV and marks the line it used.</p>
               </div>
             </div>
             <div className="log" role="log" aria-live="polite" aria-label="Questions and answers">
@@ -66,13 +67,13 @@ export default function Home() {
             <form className="askbar" data-ask action="#ask">
               <label htmlFor="q2">Your question, or paste a job ad</label>
               <div>
-                <textarea id="q2" name="q" rows={1} maxLength={4000} placeholder="Does he know Excel?" />
+                <textarea id="q2" name="q" rows={1} maxLength={4000} placeholder={ai ? "Ask in English or বাংলা" : "Does he know Excel?"} />
                 <button type="submit">Ask</button>
               </div>
             </form>
             <p className="fine">
-              {aiOn
-                ? "Most answers are worked out on your device. Unusual questions go to Google's Gemini, so leave private details out."
+              {ai
+                ? [`Free questions and job ads go to ${ai.name}.`, ai.note, "Leave out names and anything confidential."].filter(Boolean).join(" ")
                 : "Answers are worked out on your device. Nothing you type is sent anywhere."}
             </p>
           </div>

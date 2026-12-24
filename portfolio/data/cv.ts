@@ -36,6 +36,7 @@ export const cv = {
   c4: "Social and Environmental Compliance for RMG. BKMEA, February 2026.",
   t1: "Microsoft 365 (Outlook, Excel, Word, PowerPoint), applicant tracking systems (ATS), HRIS platforms.",
   t2: "AI research and prompt engineering, Hermes Agent, Streamlit, Python automation, Next.js, React, Tailwind CSS, Git, GitHub, Vercel.",
+  t3: "Builds web tools with AI coding assistants, without a traditional programming background.",
   p1: "AI Job Poster Generator: turns a raw job description into a 1080×1350 recruitment poster, with ten layouts and PNG export.",
   p2: "HR-TaskFlow: an Outlook-connected task manager and reminder app for recruitment follow-ups, built with Hermes Agent and Streamlit.",
   p3: "CV to JD Matcher: screens a batch of CVs against a job description and ranks them. Python and Streamlit, code on GitHub.",
@@ -51,7 +52,7 @@ export const sheet: { title: string; ids: LineId[] }[] = [
   { title: "Projects", ids: ["p1", "p2", "p3"] },
   { title: "Education", ids: ["mba", "bba", "hsc", "ssc"] },
   { title: "Training", ids: ["c1", "c2", "c3", "c4"] },
-  { title: "Tools", ids: ["t1", "t2"] },
+  { title: "Tools", ids: ["t1", "t2", "t3"] },
   { title: "Languages", ids: ["lang"] },
   { title: "Availability", ids: ["open"] },
 ];

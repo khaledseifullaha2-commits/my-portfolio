@@ -54,11 +54,13 @@ export default function JobPosterStudio() {
   }, []);
 
   const runExtraction = useCallback(
-    async (text: string) => {
+    async (text: string, refine = false) => {
       if (!text.trim()) return;
       const local = extractJob(text);
       mergeIntoDraft(local);
       setSource("local");
+      // Typing stays on this device. Only the button sends the ad.
+      if (!refine) return;
       try {
         const res = await fetch("/api/job-poster/extract", {
           method: "POST",
@@ -205,14 +207,14 @@ export default function JobPosterStudio() {
               />
               <button
                 type="button"
-                onClick={() => runExtraction(jdText)}
+                onClick={() => runExtraction(jdText, true)}
                 className="btn btn-primary mt-3 w-full"
               >
                 <Wand2 className="h-4 w-4" />
                 Generate Poster
               </button>
               <p className="mt-1.5 text-xs text-muted">
-                Parsed automatically as you type, <em>or</em> let Gemini refine the extraction when an API key is configured.
+                Typing fills the poster on your device. The button may send the ad to Google&apos;s Gemini for a cleaner result, so leave out anything confidential.
               </p>
             </div>
 
