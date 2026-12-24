@@ -33,19 +33,20 @@ h1,h2,p{margin:0}
 .reply .src{font-size:15px;margin-top:10px;display:inline;background:repeating-linear-gradient(90deg,var(--red) 0 9px,transparent 9px 14px) 0 100%/0% 2.5px no-repeat;padding-bottom:3px;transition:background-size 1.1s .5s linear}
 .reply.on .src{background-size:100% 2.5px}
 .reply ul{list-style:none;margin:10px 0 0;padding:0;font-size:15px;display:grid;gap:8px}
-.reply .x{position:absolute;top:4px;right:12px;border:0;background:none;font:600 15px Hind;padding:10px;cursor:pointer;color:inherit}
+.reply .x{float:right;margin:-10px -12px 0 10px;border:0;background:none;font:600 15px Hind;padding:10px;cursor:pointer;color:inherit}
 .reply nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:15px}
 .needle{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .needle path.t{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(1px 2px 1px rgb(0 0 0/.4))}
-.hint{position:absolute;right:max(20px,4vw);bottom:max(96px,13.5vh);color:#dfe4ff;font-size:16px;text-align:right}
+.hint{right:max(20px,4vw);bottom:max(92px,13vh);font-size:15px;padding-block:9px 6px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}.ask input:focus-visible{outline:0}
+@media(min-width:901px){.reply{left:auto;right:4vw;translate:none;width:400px;bottom:96px}.asked .panel .tag:not(.hello){opacity:0;pointer-events:none}}.panel .tag{transition:opacity .3s}
 @media(max-width:700px){.hint{display:none}.hello{bottom:88px;width:calc(100vw - 40px)}.tag{padding:12px 20px 10px;font-size:16px}.tag h2{font-size:27px}.ask,.reply{padding-inline:0}.reply{padding:14px 20px}}
 @media(prefers-reduced-motion:reduce){.puff,.reply,.reply .src{transition:none}.needle{display:none}}
 </style></head><body>
 <h1 class="sr">Khaled Seifullaha, talent specialist in Dhaka</h1>
 <div class="run"><div class="pin">
   <div class="quilt">
-    <div class="panel" data-p="0"><div class="tag hello"><p>I'm a talent specialist in Dhaka. In Bengal, old cloth is stitched into a quilt that tells a story. We call it nakshi kantha. <b>This one is my CV.</b></p></div><p class="hint">Scroll to pull the thread.<br>Click the cloth to add a stitch.</p></div>
+    <div class="panel" data-p="0"><div class="tag hello"><p>I'm a talent specialist in Dhaka. In Bengal, old cloth is stitched into a quilt that tells a story. We call it nakshi kantha. <b>This one is my CV.</b></p></div><p class="hint tag">Scroll to pull the thread.<br>Click the cloth to add a stitch.</p></div>
     <div class="panel" data-p="1"><div class="tag" data-at="poster"><h2>AI Job Poster Generator</h2><p>Paste a messy job ad. Get a clean poster for LinkedIn or Facebook, in ten layouts. <a href="https://khaledseifullaha.vercel.app/job-poster">Try it</a></p></div></div>
     <div class="panel" data-p="2"><div class="tag" data-at="match"><h2>CV to JD Matcher</h2><p>Reads what a job asks for, then scores and ranks a pile of CVs against it. <a href="https://github.com/khaledseifullaha2-commits/Cv-Ranker">See the code</a></p></div></div>
     <div class="panel" data-p="3"><div class="tag" data-at="flow"><h2>HR-TaskFlow</h2><p>Connected to Outlook. It keeps every follow-up in one queue and reminds me, so nobody is left waiting.</p></div></div>
@@ -85,7 +86,7 @@ function draw(g,face){
  g.fillStyle=C.name;g.textBaseline="alphabetic";
  if(!tall){const f=fit("Khaled",pw*.92);g.font=`800 ${f}px Baloo`;g.fillText("Khaled",pw*.04,f*.735+ph*.035);const p=ph*.66,w=p*520/640;g.drawImage(face,pw*.5-w*.565,ph-p,w,p);
   const f2=fit("Seifullaha",pw*.27);g.font=`800 ${f2}px Baloo`;g.fillStyle=C.gold;g.fillText("Seifullaha",pw*.69,ph*.74);
-  M.sprig(pw*.655,ph*.985,.95,.12);M.sprig(pw*.345,ph*.69,.62,-1.45)}
+  M.sprig(pw*.66,ph*.99,1.05,.1);M.lotus(pw*.255,ph*.62,.72)}
  else{const f=fit("Khaled",pw*.9);g.font=`800 ${f}px Baloo`;g.fillText("Khaled",pw*.05,f*.735+ph*.03);const p=ph*.62,w=p*520/640;g.drawImage(face,pw*.5-w*.565,ph*.19,w,p);
   const f2=fit("Seifullaha",pw*.5);g.font=`800 ${f2}px Baloo`;g.fillStyle=C.gold;g.fillText("Seifullaha",pw*.46,f*.735+ph*.03+f2*.62)}
  // 1. a messy ad becomes a poster
@@ -150,10 +151,10 @@ const where={p1:1,p3:2,p2:3},rep=$(".reply");
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 function say(q){const r=Agent.answer(q)??Agent.dontKnow();rep.classList.remove("on");
  const to=r.cites.map(c=>where[c]).find(v=>v!==undefined);if(to!==undefined)scrollTo({top:(run.offsetHeight-vh)*to/(N-1),behavior:calm?"auto":"smooth"});
- setTimeout(()=>{const x=el("button","Close","x");x.type="button";x.onclick=()=>rep.classList.remove("on");rep.replaceChildren(el("p",r.text),x);
+ setTimeout(()=>{const x=el("button","Close","x");x.type="button";x.onclick=()=>{rep.classList.remove("on");document.body.classList.remove("asked")};rep.replaceChildren(x,el("p",r.text));
  if(r.fit){if(r.fit.no.length)rep.append(el("p","Not on the CV: "+r.fit.no.join(", ")));if(r.fit.years)rep.append(el("p",r.fit.years))}
  if(r.cites.length){const u=el("ul");r.cites.slice(0,2).forEach(c=>{const l=el("li");l.append(el("span",Agent.cv[c],"src"));u.append(l)});rep.append(u)}
- const n=el("nav");if(r.link){const a=el("a",r.link.label);a.href=r.link.href;n.append(a)}if(r.handover){const a=el("a","Ask Khaled on WhatsApp");a.href="https://wa.me/"+Agent.me.whatsapp;n.append(a)}if(n.childElementCount)rep.append(n);rep.classList.add("on")},calm?0:260)}
+ const n=el("nav");if(r.link){const a=el("a",r.link.label);a.href=r.link.href;n.append(a)}if(r.handover){const a=el("a","Ask Khaled on WhatsApp");a.href="https://wa.me/"+Agent.me.whatsapp;n.append(a)}if(n.childElementCount)rep.append(n);rep.classList.add("on");document.body.classList.add("asked")},calm?0:260)}
 $(".ask").addEventListener("submit",e=>{e.preventDefault();const i=$("#q"),v=i.value.trim()||"What has he built?";i.value="";say(v)});
 let rt,ow=innerWidth;addEventListener("resize",()=>{if(innerWidth==ow)return;ow=innerWidth;clearTimeout(rt);rt=setTimeout(build,250)});
 build().then(()=>{document.documentElement.dataset.ready=1});requestAnimationFrame(frame);

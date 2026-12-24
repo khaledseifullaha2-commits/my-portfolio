@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stretch</title>
+<style>
+@font-face{font-family:Any;src:url(f/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Hind;src:url(f/hind-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Hind;src:url(f/hind-600.woff2) format("woff2");font-weight:600}
+:root{--hot:#ff3d8b;--ink:#0c0c0d}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.35 Hind,"Noto Sans Bengali",system-ui,sans-serif}
+h1,h2,p{margin:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.run{height:320vh}.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+form{flex:none;background:var(--ink);color:#fff;padding:14px clamp(14px,2vw,28px) 10px;display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:baseline;position:relative;z-index:3}
+form label{font:800 clamp(22px,3.3vw,46px)/1.1 Any;font-stretch:80%}
+form input{font:800 clamp(22px,3.3vw,46px)/1.1 Any;font-stretch:80%;background:none;border:0;border-bottom:3px solid var(--hot);color:var(--hot);outline:0;padding:0 0 2px;width:100%;border-radius:0}
+form input::placeholder{color:#8b8b92;opacity:1}form button{font:600 17px Hind;background:none;border:0;color:#fff;cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+form output{grid-column:1/-1;font-size:17px;padding-top:7px;min-height:32px;color:#e9e9ee}
+.wall{flex:1;position:relative;overflow:hidden}
+.row{position:absolute;left:0;top:0;width:100%;overflow:hidden;border-bottom:1px solid var(--ink);background:#fff;transition:background .35s;cursor:pointer;display:block;padding:0;border-width:0 0 1px;text-align:left;color:inherit}
+.row b{position:absolute;left:0;top:0;font:800 100px/1 Any;white-space:nowrap;transform-origin:0 0;display:block}
+.row.hit{background:var(--hot)}.row.no{background:#fff}.row.no b{color:transparent;-webkit-text-stroke:1.6px var(--ink);paint-order:stroke}
+.row small{position:absolute;left:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);bottom:5px;font-size:16px;opacity:0;transition:opacity .3s .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.show small{opacity:1}
+.work{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4vw;align-items:center;padding:3vh 5vw;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;color:var(--ink)}
+.work.on{opacity:1;visibility:visible}.work h2{font:800 clamp(40px,6vw,92px)/.92 Any;font-stretch:70%}.work p{font-size:20px;max-width:26em;margin:18px 0}.work a{font-weight:600;color:inherit;text-underline-offset:4px}
+.poster{background:var(--ink);color:#fff;aspect-ratio:4/5;max-height:74vh;width:auto;justify-self:center;padding:7% 7%;display:flex;flex-direction:column;box-shadow:16px 16px 0 #fff;height:74vh}
+.poster strong{font:800 60px/.9 Any;color:var(--hot);margin:auto 0;overflow-wrap:break-word;text-transform:uppercase}.poster i{font-style:normal;border-top:1px solid #777;padding:9px 0 6px}
+:focus-visible{outline:4px solid #2b5bff;outline-offset:-4px}
+@media(max-width:700px){form{grid-template-columns:1fr auto}form label{grid-column:1/-1}.row small{white-space:normal;font-size:14px;line-height:1.2}.work{grid-template-columns:1fr;align-content:center;gap:20px}.poster{height:46vh}.poster strong{font-size:38px}.work p{font-size:17px;margin:10px 0}}
+</style></head><body>
+<div class="run"><div class="pin">
+<form><label for="q">You're hiring</label><input id="q" autocomplete="off" maxlength="4000" placeholder="an HR officer for a garment factory"><button>Fit the CV</button><output aria-live="polite">Type a role, paste an ad or ask a question. Khaled's CV reshapes itself to fit.</output></form>
+<main class="wall"><h1 class="sr">Khaled Seifullaha, talent specialist in Dhaka</h1></main>
+<section class="work"><div><h2>AI Job Poster Generator</h2><p>I built this one with AI coding tools. Paste a job ad and it lays out a poster, ready for LinkedIn or Facebook. This poster is for the role you typed.</p><a href="https://khaledseifullaha.vercel.app/job-poster">Try it with your own ad</a></div><div class="poster" aria-hidden="true"><span>We are hiring</span><strong>HR officer</strong><i>Screened by a human, on time</i><i>Dhaka, Bangladesh</i></div></section>
+</div></div>
+<script src="agent.js"></script><script>{
+const $=s=>document.querySelector(s),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,wall=$(".wall"),out=$("output"),inp=$("#q");
+const R=[["Khaled Seifullaha","role",/$^/,3.4],["Talent specialist","role",/talent|recruit|hr\b|hiring/i,1.5],["Candidate sourcing","r1",/sourc|recruit|head.?hunt|talent/i],["CV screening","r1",/screen|shortlist|recruit|\bcv/i],["Interview scheduling","r1",/interview|recruit|coordinat/i],["Candidate care","r2",/candidate|communicat|people|customer/i],["Hiring managers","r3",/stakeholder|manager|business partner/i],["HR records","r4",/record|document|admin|officer|database|data/i],["RMG compliance","r5",/garment|rmg|factory|compliance|audit|textile/i],["AI research tools","r6",/\bai\b|automat|tech|research|digital/i],["MBA in human resources","mba",/mba|hr\b|human res|graduat|degree|master/i],["BBA in management","bba",/bba|bachelor|graduat|degree|manage/i],["Structured interviews","c2",/interview|assess/i],["Excel, Word, Outlook","t1",/excel|office|outlook|admin|officer|microsoft/i],["ATS and HRIS","t1",/\bats\b|hris|system|software|recruit/i],["Python automation","t2",/python|automat|script|data/i],["AI job poster generator","p1",/poster|design|social|marketing|brand|\bai\b/i],["CV to JD matcher","p3",/match|rank|screen|\bai\b/i],["HR-TaskFlow","p2",/task|follow|remind|organi/i],["Bangla and English","lang",/english|bangla|language|communicat|translat/i],["Eight months in the job","role",/$^/]];
+const rows=R.map(([t,c,re,w])=>({t,c,re,base:w||1,w:w||1,h:0,v:0}));let extra=[],H=0,W=0,pscroll=0;
+const months=Agent.monthsInRole();const num=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven"][months];rows.at(-1).t=(num||months)+" months in the job";
+function mount(r,cls=""){const e=document.createElement("button");e.type="button";e.className="row "+cls;const b=document.createElement("b");b.textContent=r.t;const s=document.createElement("small");s.textContent=r.c?Agent.cv[r.c]:"Not on the CV. Better to say so.";e.append(b,s);wall.append(e);r.e=e;r.b=b;r.s=s;measure(r);e.onclick=()=>{r.open=!r.open;weigh()}}
+function measure(r){ // pick the font width that needs the least stretching at a comfortable height
+ const goal=H*.2;let best=1e9;for(const st of [50,62,75,88,100,120,150]){r.b.style.fontStretch=st+"%";const w=r.b.scrollWidth||1,ratio=(W/w)/(goal/72);const d=Math.abs(Math.log(ratio));if(d<best){best=d;r.st=st;r.nw=w}}r.b.style.fontStretch=r.st+"%"}
+let hits=new Set,q="";
+function weigh(){for(const r of[...rows,...extra]){const hit=hits.has(r)||r.open;r.e.classList.toggle("hit",!r.no&&hit);r.w=r.no?4.6:hit?(hits.size>6?4.4:6.4):hits.size?(r.base>3?2.4:.36):r.base}}
+function fit(text){q=text;hits=new Set;extra.forEach(r=>r.e.remove());extra=[];const v=text.trim();
+ if(!v){out.textContent="Type a role, paste an ad or ask a question. Khaled's CV reshapes itself to fit.";rows.forEach(r=>r.open=false);weigh();return}
+ rows.forEach(r=>r.open=false);
+ if(/\?\s*$|^(does|do|is|are|what|how|can|where|who|why|has|did|which)\b/i.test(v)){const a=Agent.answer(v)??Agent.dontKnow();out.textContent=a.text;rows.forEach(r=>{if(a.cites.includes(r.c)&&r.base<2)hits.add(r)})}
+ else{rows.forEach(r=>{if(r.re.test(v))hits.add(r)});const f=Agent.checkFit(v+" recruitment screening");const no=(f.fit?.no??[]).slice(0,4);extra=no.map(t=>({t:"No "+t.toLowerCase(),no:true,w:4.6,h:0,v:0,base:1}));extra.forEach(r=>mount(r,"no"));
+  if(f.fit?.years){hits.add(rows.at(-1))}
+  const n=hits.size;out.textContent=n||no.length?`${n} line${n==1?"":"s"} of the CV fit${n==1?"s":""} this.${no.length?` ${no.length} thing${no.length==1?" isn't":"s aren't"} on it, and it says so.`:""} ${f.fit?.years??""}`:"Nothing on the CV speaks to that. Khaled would rather say so than pretend."}
+ const role=v.replace(/^(an?|the|some|my)\s+/i,"").replace(/\?.*$/,"").split(/\bfor\b|\bwho\b|\bwith\b|[,.]/)[0].trim().slice(0,34);if(!/^(does|what|how|is|can|why|who|where)/i.test(role)&&role)$(".poster strong").textContent=role;weigh()}
+function size(){W=wall.clientWidth;H=wall.clientHeight;[...rows,...extra].forEach(measure)}
+let last=0;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.034,(t-last)/1000||.016);last=t;const max=$(".run").offsetHeight-innerHeight,p=Math.min(1,Math.max(0,scrollY/max*1.25));const all=[...rows,...extra],P=rows[16];
+ const grow=p*p*(3-2*p);let sum=0;for(const r of all)sum+=r.tw=(r.w*(1-grow)+(r===P?60*grow:.0001));let y=0,moving=false;
+ for(const r of all){const goal=r.tw/sum*H;if(calm||grow>0&&grow<1){r.h+=(goal-r.h)*(calm?1:.35);r.v=0}else{r.v+=((goal-r.h)*190-r.v*21)*dt;r.h+=r.v*dt}if(r.h<0){r.h=0;r.v=0}
+  const show=r.h>H*.085&&(hits.has(r)||r.open||r.no)&&grow<.2,room=show?24:0,h=Math.max(.5,r.h);const a=Math.max(.01,(h-room-5)/74),key=(y*2|0)+"/"+(h*2|0);
+  if(key!==r.key){r.key=key;r.e.style.transform=`translateY(${y.toFixed(1)}px)`;r.e.style.height=(h+.6).toFixed(1)+"px";r.b.style.transform=`translate(${W*.008}px,${(3-15.5*a).toFixed(2)}px) scale(${(W*.984/r.nw).toFixed(4)},${a.toFixed(4)})`}
+  r.e.classList.toggle("show",show);y+=h}
+ P.e.classList.toggle("hit",grow>.05||hits.has(P)||!!P.open);P.b.style.opacity=grow>.82?0:1;$(".work").classList.toggle("on",grow>.9)}
+let auto=!calm,ex=["an HR officer for a garment factory","a recruiter who uses AI tools","someone for payroll and labour law"],ei=0;
+async function demo(){const z=m=>new Promise(r=>setTimeout(r,m));await z(1100);while(auto){const s=ex[ei++%ex.length];for(let i=1;i<=s.length&&auto;i++){inp.value=s.slice(0,i);await z(34)}if(!auto)break;fit(s);await z(4600);if(!auto)break;inp.value="";fit("");await z(900)}}
+const stop=()=>{if(auto){auto=false;inp.value="";fit("")}};inp.addEventListener("focus",stop);inp.addEventListener("pointerdown",stop);
+let deb;inp.addEventListener("input",()=>{auto=false;clearTimeout(deb);deb=setTimeout(()=>fit(inp.value),160)});$("form").addEventListener("submit",e=>{e.preventDefault();auto=false;if(!inp.value)inp.value=inp.placeholder;fit(inp.value)});
+addEventListener("resize",size);
+document.fonts.load("800 100px Any").then(()=>{W=wall.clientWidth;H=wall.clientHeight;rows.forEach(r=>mount(r));weigh();requestAnimationFrame(frame);demo()});
+}</script></body></html>
