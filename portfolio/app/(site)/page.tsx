@@ -30,7 +30,7 @@ export default function Home() {
         <section className="hero" id="top">
           <picture>
             <source media="(max-width: 760px)" srcSet="/khaled-720.webp" />
-            <img src="/khaled.webp" width={1200} height={960} alt="Khaled at his desk in Dhaka, working on a laptop" fetchPriority="high" />
+            <img src="/khaled.webp" width={950} height={960} alt="Khaled at his desk in Dhaka, working on a laptop" fetchPriority="high" />
           </picture>
           <div className="hero-text">
             <h1>I read CVs for a&nbsp;living. <span className="hl on">This one answers back.</span></h1>
@@ -77,7 +77,8 @@ export default function Home() {
             </p>
           </div>
 
-          <article className="sheet" id="cv" aria-label="CV" tabIndex={-1}>
+          <div className="paper">
+          <article className="sheet" id="cv" aria-label="CV" tabIndex={0}>
             <header>
               <h3>{me.name}</h3>
               <p>{me.role}, Dhaka, Bangladesh</p>
@@ -90,6 +91,8 @@ export default function Home() {
               </section>
             ))}
           </article>
+          <button type="button" className="more" data-more aria-controls="cv" aria-expanded="false">Show the whole CV</button>
+          </div>
         </section>
 
         <section className="work" id="work" aria-labelledby="work-h">
@@ -126,7 +129,7 @@ export default function Home() {
               <div className="queue" aria-hidden="true"><i>Call back</i><i>Confirm interview</i><i>Send feedback</i></div>
               <h3>HR-TaskFlow</h3>
               <p>A task manager connected to Outlook that turns scattered follow-ups into one queue, with reminders so nobody is left waiting.</p>
-              <span>Private tool, no public demo</span>
+              <span>No public demo</span>
             </article>
           </div>
         </section>
@@ -134,7 +137,7 @@ export default function Home() {
         <section className="how" aria-labelledby="how-h" data-step="0">
           <div className="how-pin">
             <div className="pile" aria-hidden="true">
-              {Array.from({ length: 84 }, (_, i) => <i key={i} className={`${i % 3 ? "far" : ""} ${[16, 33, 45, 58].includes(i) ? "pick" : ""}`} />)}
+              {Array.from({ length: 84 }, (_, i) => <i key={i} className={`${i % 3 ? "far" : ""} ${[16, 31, 44, 66].includes(i) ? "pick" : ""}`} />)}
             </div>
             <div>
               <h2 id="how-h">From a pile to a shortlist</h2>

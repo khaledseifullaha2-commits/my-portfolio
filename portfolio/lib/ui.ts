@@ -19,7 +19,7 @@ export function mount() {
   const $ = <T extends HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
   const $$ = <T extends HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
   const timers = new Set<ReturnType<typeof setTimeout>>();
-  const later = (f: () => void, ms: number) => { const t = setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); };
+  const later = (f: () => void, ms: number) => { const t = setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
   const smooth: ScrollBehavior = calm ? "auto" : "smooth";
   document.documentElement.classList.add("js");
 
@@ -30,19 +30,21 @@ export function mount() {
   const chips = $("[data-chips]", desk)!;
   const face = $(".who .face", desk)!;
   let busy = false;
+  let marking: ReturnType<typeof setTimeout>[] = [];
 
   /** Mark the quoted lines, one after another, and bring the first into view. */
   const cite = (ids: LineId[], goThere = false) => {
+    marking.forEach(clearTimeout);
     $$("li.on", sheet).forEach((n) => n.classList.remove("on"));
     const lines = ids.map((id) => $(`#cv-${id}`)).filter((n): n is HTMLElement => !!n);
     if (!lines.length) return;
     // Quote from the top of the page down, whatever order the answer used.
     lines.sort((a, b) => a.offsetTop - b.offsetTop);
-    if (sheet.scrollHeight > sheet.clientHeight + 8)
-      sheet.scrollTo({ top: lines[0].offsetTop - sheet.clientHeight * 0.28, behavior: smooth });
-    if (goThere) lines[0].scrollIntoView({ block: "center", behavior: smooth });
+    const inner = sheet.scrollHeight > sheet.clientHeight + 8;
+    if (inner) sheet.scrollTo({ top: lines[0].offsetTop - sheet.clientHeight * 0.28, behavior: goThere ? "auto" : smooth });
+    if (goThere) (inner ? sheet : lines[0]).scrollIntoView({ block: "center", behavior: smooth });
     face.classList.add("look");
-    lines.forEach((n, i) => later(() => n.classList.add("on"), calm ? 0 : 380 + i * 340));
+    marking = lines.map((n, i) => later(() => n.classList.add("on"), calm ? 0 : 380 + i * 340));
   };
 
   const setChips = (list: string[]) => {
@@ -104,6 +106,7 @@ export function mount() {
     box.append(el("span"), el("span"), el("span"));
     turn.append(box);
     log.append(turn);
+    cite([]);
     face.classList.remove("look");
     if (!wide() || desk.getBoundingClientRect().top > 80) turn.scrollIntoView({ block: wide() ? "center" : "start", behavior: smooth });
     log.scrollTo({ top: log.scrollHeight, behavior: smooth });
@@ -150,7 +153,14 @@ export function mount() {
   }), { threshold: 0.35 });
   $$("[data-play]").forEach((n) => seen.observe(n));
   seen.observe(sheet);
-  if (sheet.offsetHeight > innerHeight) { seen.unobserve(sheet); seen.observe($(".sheet > section:nth-of-type(2)")!); }
+
+  const more = $("[data-more]")!;
+  more.addEventListener("click", () => {
+    const full = sheet.classList.toggle("full");
+    more.setAttribute("aria-expanded", String(full));
+    more.textContent = full ? "Show less" : "Show the whole CV";
+    if (!full) sheet.scrollIntoView({ block: "center", behavior: smooth });
+  }, { signal });
 
   const pill = $("[data-pill]")!;
   const near = new Set<Element>();
