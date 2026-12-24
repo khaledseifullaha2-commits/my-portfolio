@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stitched</title>
+<style>
+@font-face{font-family:Baloo;src:url(f/baloo-800.woff2) format("woff2");font-weight:800}
+@font-face{font-family:Hind;src:url(f/hind-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Hind;src:url(f/hind-600.woff2) format("woff2");font-weight:600}
+:root{--cloth:#1d2a66;--paper:#fdfbf4;--ink:#191b33;--red:#c93a2b;--gold:#ffb81f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--cloth)}
+body{margin:0;color:var(--ink);font:400 17px/1.45 Hind,"Noto Sans Bengali",system-ui,sans-serif}
+h1,h2,p{margin:0}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.quilt{position:absolute;inset:0;will-change:transform}
+.quilt canvas{position:absolute;top:0;height:100%;display:block}
+.puff{opacity:0;transition:opacity 2.2s ease}.puff.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Woven garment labels carry every word that must be read */
+.tag{position:absolute;background:var(--paper) repeating-linear-gradient(90deg,rgb(25 27 51/.05) 0 1px,transparent 1px 3px);padding:16px 24px 14px;box-shadow:0 1px 0 #fff inset,0 -1px 0 rgb(0 0 0/.12) inset,0 3px 5px rgb(8 10 40/.45);border-inline:7px solid #ece7d8}
+.tag::before,.tag::after{content:"";position:absolute;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(var(--red) 0 7px,transparent 7px 12px)}
+.tag::before{left:3px}.tag::after{right:3px}
+.tag h2{font:800 32px/1 Baloo,sans-serif;letter-spacing:-.01em;margin-bottom:6px}
+.tag a{color:inherit;font-weight:600;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+.hello{left:max(20px,4vw);bottom:max(92px,13vh);width:min(330px,74vw)}
+.panel{position:absolute;top:0;height:100%;width:100vw}
+.ask{position:fixed;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));display:flex;padding:0;border-inline-width:7px}
+.ask input{flex:1;border:0;background:none;font:inherit;font-size:17px;color:inherit;padding:15px 16px 12px;outline:0}
+.ask input::placeholder{color:#5c5f78}
+.ask button{border:0;background:var(--red);color:#fff;font:800 19px/1 Baloo,sans-serif;padding:4px 24px 0;cursor:pointer;margin-right:7px}
+.ask button:hover{background:#a92c1f}.ask:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.reply{position:fixed;z-index:6;left:50%;bottom:88px;width:min(560px,calc(100vw - 24px));translate:-50% 0;transform-origin:50% 100%;visibility:hidden;opacity:0;transform:translateY(26px) rotate(-1.2deg);transition:transform .55s cubic-bezier(.2,1.3,.4,1),opacity .25s,visibility .55s;max-height:62vh;overflow:auto}
+.reply.on{visibility:visible;opacity:1;transform:none}
+.reply p{font-size:19px;line-height:1.38}
+.reply .src{font-size:15px;margin-top:10px;display:inline;background:repeating-linear-gradient(90deg,var(--red) 0 9px,transparent 9px 14px) 0 100%/0% 2.5px no-repeat;padding-bottom:3px;transition:background-size 1.1s .5s linear}
+.reply.on .src{background-size:100% 2.5px}
+.reply ul{list-style:none;margin:10px 0 0;padding:0;font-size:15px;display:grid;gap:8px}
+.reply .x{position:absolute;top:4px;right:12px;border:0;background:none;font:600 15px Hind;padding:10px;cursor:pointer;color:inherit}
+.reply nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:15px}
+.needle{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.needle path.t{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(1px 2px 1px rgb(0 0 0/.4))}
+.hint{position:absolute;right:max(20px,4vw);bottom:max(96px,13.5vh);color:#dfe4ff;font-size:16px;text-align:right}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.ask input:focus-visible{outline:0}
+@media(max-width:700px){.hint{display:none}.hello{bottom:88px;width:calc(100vw - 40px)}.tag{padding:12px 20px 10px;font-size:16px}.tag h2{font-size:27px}.ask,.reply{padding-inline:0}.reply{padding:14px 20px}}
+@media(prefers-reduced-motion:reduce){.puff,.reply,.reply .src{transition:none}.needle{display:none}}
+</style></head><body>
+<h1 class="sr">Khaled Seifullaha, talent specialist in Dhaka</h1>
+<div class="run"><div class="pin">
+  <div class="quilt">
+    <div class="panel" data-p="0"><div class="tag hello"><p>I'm a talent specialist in Dhaka. In Bengal, old cloth is stitched into a quilt that tells a story. We call it nakshi kantha. <b>This one is my CV.</b></p></div><p class="hint">Scroll to pull the thread.<br>Click the cloth to add a stitch.</p></div>
+    <div class="panel" data-p="1"><div class="tag" data-at="poster"><h2>AI Job Poster Generator</h2><p>Paste a messy job ad. Get a clean poster for LinkedIn or Facebook, in ten layouts. <a href="https://khaledseifullaha.vercel.app/job-poster">Try it</a></p></div></div>
+    <div class="panel" data-p="2"><div class="tag" data-at="match"><h2>CV to JD Matcher</h2><p>Reads what a job asks for, then scores and ranks a pile of CVs against it. <a href="https://github.com/khaledseifullaha2-commits/Cv-Ranker">See the code</a></p></div></div>
+    <div class="panel" data-p="3"><div class="tag" data-at="flow"><h2>HR-TaskFlow</h2><p>Connected to Outlook. It keeps every follow-up in one queue and reminds me, so nobody is left waiting.</p></div></div>
+    <svg class="needle" width="1" height="1" aria-hidden="true"><path class="t"/><g class="n"><path d="M0 0C10 -3.6 60 -4.6 78 -3.4 88 -2.6 90 2.6 78 3.4 60 4.6 10 3.6 0 0Z" fill="#d9dee8"/><path d="M2 -.4C14 -2.8 58 -3.4 76 -2.4" stroke="#fff" stroke-width="1.4" fill="none"/><ellipse cx="74" cy="0" rx="6" ry="1.3" fill="#26306b"/></g></svg>
+  </div>
+</div></div>
+<div class="reply tag" role="status" aria-live="polite"></div>
+<form class="ask tag"><label class="sr" for="q">Ask about Khaled, or paste a job ad</label><input id="q" autocomplete="off" maxlength="4000" placeholder="Ask, and the needle finds it"><button>Ask</button></form>
+<script src="agent.js"></script><script src="stitch.js"></script>
+<script>{
+const $=s=>document.querySelector(s),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,N=4;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const T=(key,thread,cloth,row,len,gap,thick,puff)=>({key:typeof key=="string"?hex(key):key,thread,cloth:hex(cloth),row,len,gap,thick,puff});
+const pal=[T("#000000","#8493d6","#1d2a66",7.2,6.6,4.4,1.5,24),T([20,16,14],"#2b2a3a","#101018",3.1,6,1.6,1.7,14),T([120,70,45],"#9c5a35","#784628",3,5,1.4,1.6,10),T([200,130,85],"#d58d5d","#b87547",3,5.4,1.4,1.7,10),T([240,180,130],"#f5bd8c","#dd9f6d",3,5.6,1.4,1.7,10),T("#ffffff","#ffffff","#dfe3ea",3.4,6.4,1.8,1.8,14),T([200,205,215],"#c9d0de","#aab2c4",3,5,1.6,1.6,10),T([125,50,70],"#a53a5a","#7c2741",3.3,6.4,1.8,1.8,16),T([80,25,45],"#6b1d3d","#491029",3.3,6,1.8,1.7,14),T([160,80,100],"#c85f7d","#a04360",3.3,6,1.8,1.8,14),
+ T("#0000ff","#fff4d6","#c93a2b",4,8,2.6,2.1,22),T("#ffff00","#ffc845","#e09500",3.6,7,2,2,18),T("#00ff00","#4fc08a","#1f8a5b",3.6,7,2,2,16),T("#ff0000","#f0553f","#b92b1c",3.6,7,2,2,18),T("#ff00ff","#ff9fb8","#e0648a",3.6,6.6,2,1.9,16),T("#00ffff","#9fd8f5","#4d9fd0",3.6,7,2,1.9,16)];
+const C={sky:"#000000",ink:"rgb(20,16,14)",white:"#ffffff",name:"#0000ff",gold:"#ffff00",leaf:"#00ff00",red:"#ff0000",pink:"#ff00ff",aqua:"#00ffff"};
+let vw,vh,k,pw,ph,tall,dpr,tiles=[],S;
+const quilt=$(".quilt"),run=$(".run");
+
+/* ---- the drawing: flat shapes only, the stitching is worked out from them ---- */
+function motifs(g){
+ const poly=(p,c)=>{g.fillStyle=c;g.beginPath();p.forEach((a,i)=>i?g.lineTo(...a):g.moveTo(...a));g.closePath();g.fill()};
+ const at=(x,y,r,s,f)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);f();g.restore()};
+ const petal=(a,l,w,c)=>{g.save();g.rotate(a);g.fillStyle=c;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(w,-l*.35,w*.9,-l*.8,0,-l);g.bezierCurveTo(-w*.9,-l*.8,-w,-l*.35,0,0);g.fill();g.restore()};
+ const lotus=(x,y,s)=>at(x,y,0,s,()=>{for(let i=0;i<8;i++)petal(i*Math.PI/4+.39,50,15,C.pink);for(let i=0;i<8;i++)petal(i*Math.PI/4,38,12,C.white);g.fillStyle=C.gold;g.beginPath();g.arc(0,0,11,0,7);g.fill()});
+ const fish=(x,y,s,r)=>at(x,y,r,s,()=>{g.fillStyle=C.aqua;g.beginPath();g.moveTo(-46,0);g.quadraticCurveTo(-8,-36,40,-4);g.lineTo(62,-24);g.quadraticCurveTo(54,0,62,24);g.lineTo(40,4);g.quadraticCurveTo(-8,36,-46,0);g.fill();g.fillStyle=C.red;g.beginPath();g.moveTo(-16,-16);g.quadraticCurveTo(2,0,-16,16);g.quadraticCurveTo(-6,0,-16,-16);g.lineWidth=6;g.strokeStyle=C.red;g.stroke();g.fillStyle=C.ink;g.beginPath();g.arc(-29,-3,4,0,7);g.fill()});
+ const sprig=(x,y,s,r)=>at(x,y,r,s,()=>{g.strokeStyle=C.leaf;g.lineWidth=5;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(16,-50,0,-104);g.stroke();[[4,-22,.9],[8,-44,-.9],[7,-64,.9],[3,-84,-.9],[0,-100,0]].forEach(([a,b,t])=>{g.save();g.translate(a,b);petal(t,30,11,C.leaf);g.restore()})});
+ const sun=(x,y,s)=>at(x,y,0,s,()=>{for(let i=0;i<14;i++){g.save();g.rotate(i*Math.PI/7);poly([[-6,-30],[6,-30],[0,-50]],C.red);g.restore()}g.fillStyle=C.gold;g.beginPath();g.arc(0,0,25,0,7);g.fill()});
+ const boat=(x,y,s)=>at(x,y,0,s,()=>{g.fillStyle=C.red;g.beginPath();g.moveTo(-78,-22);g.quadraticCurveTo(-30,20,0,20);g.quadraticCurveTo(34,20,84,-32);g.quadraticCurveTo(30,2,0,2);g.quadraticCurveTo(-34,2,-78,-22);g.fill();g.fillStyle=C.gold;g.beginPath();g.moveTo(-30,-4);g.quadraticCurveTo(-4,-46,26,-5);g.fill();poly([[30,-8],[36,-8],[36,-96],[30,-96]],C.ink);poly([[38,-92],[84,-52],[38,-22]],C.white)});
+ return{poly,at,petal,lotus,fish,sprig,sun,boat};
+}
+function draw(g,face){
+ const M=motifs(g),{poly,at}=M;g.fillStyle=C.sky;g.fillRect(0,0,pw*N+40,ph);
+ // 0. name and portrait
+ const fit=(t,w)=>{g.font="800 100px Baloo";return 100*w/g.measureText(t).width};
+ g.fillStyle=C.name;g.textBaseline="alphabetic";
+ if(!tall){const f=fit("Khaled",pw*.92);g.font=`800 ${f}px Baloo`;g.fillText("Khaled",pw*.04,f*.735+ph*.035);const p=ph*.66,w=p*520/640;g.drawImage(face,pw*.5-w*.565,ph-p,w,p);
+  const f2=fit("Seifullaha",pw*.27);g.font=`800 ${f2}px Baloo`;g.fillStyle=C.gold;g.fillText("Seifullaha",pw*.69,ph*.74);
+  M.sprig(pw*.655,ph*.985,.95,.12);M.sprig(pw*.345,ph*.69,.62,-1.45)}
+ else{const f=fit("Khaled",pw*.9);g.font=`800 ${f}px Baloo`;g.fillText("Khaled",pw*.05,f*.735+ph*.03);const p=ph*.62,w=p*520/640;g.drawImage(face,pw*.5-w*.565,ph*.19,w,p);
+  const f2=fit("Seifullaha",pw*.5);g.font=`800 ${f2}px Baloo`;g.fillStyle=C.gold;g.fillText("Seifullaha",pw*.46,f*.735+ph*.03+f2*.62)}
+ // 1. a messy ad becomes a poster
+ let o=pw;const u=tall?pw/330:ph/512,cx=tall?.5:.36;
+ at(o+pw*(tall?.27:.17),ph*(tall?.2:.4),-.16,u*(tall?.62:1),()=>{poly([[-74,-100],[74,-100],[74,100],[-74,100]],C.white);[[-56,-78,86],[-56,-56,110],[-50,-34,70],[-56,-12,104],[-44,10,92],[-56,32,60],[-56,54,108],[-50,76,64]].forEach(([x,y,w],i)=>{at(x,y,(i%3-1)*.07,1,()=>poly([[0,-5],[w,-5],[w,5],[0,5]],i%3==1?C.red:C.ink))})});
+ at(o+pw*(tall?.68:.475),ph*(tall?.36:.44),.05,u*(tall?.78:1.12),()=>{poly([[-104,-134],[104,-134],[104,134],[-104,134]],C.gold);poly([[-90,-120],[90,-120],[90,-28],[-90,-28]],C.name);g.fillStyle=C.white;g.font="800 54px Baloo";g.textAlign="center";g.fillText("HIRE",0,-52);g.textAlign="left";[[-8],[18],[44]].forEach(([y])=>{g.fillStyle=C.leaf;g.beginPath();g.arc(-78,y,9,0,7);g.fill();poly([[-58,y-6],[78,y-6],[78,y+6],[-58,y+6]],C.ink)});poly([[-90,72],[90,72],[90,114],[-90,114]],C.red)});
+ if(!tall){M.lotus(o+pw*.86,ph*.24,1.15);M.sprig(o+pw*.945,ph*.62,.8,.5);M.fish(o+pw*.07,ph*.86,.8,-.2)}else{M.fish(o+pw*.26,ph*.44,.62,-.3)}
+ // 2. the pile, one CV comes out on top
+ o=pw*2;const cxp=tall?.5:.42;
+ at(o+pw*cxp,ph*(tall?.36:.56),0,u*(tall?.82:1.05),()=>{const sheet=(r,x,y,c,line)=>at(x,y,r,1,()=>{poly([[-72,-98],[72,-98],[72,98],[-72,98]],c);g.fillStyle=line;g.beginPath();g.arc(-46,-68,15,0,7);g.fill();[-74,-58,-28,-10,8,26,44,62].forEach((yy,i)=>poly([[i<2?-20:-56,yy-4],[56-(i%3)*16,yy-4],[56-(i%3)*16,yy+4],[i<2?-20:-56,yy+4]],line))});
+  const grey="rgb(200,205,215)";sheet(-.62,-120,34,grey,C.ink);sheet(-.3,-62,8,C.white,C.ink);sheet(.62,124,34,grey,C.ink);sheet(.3,64,8,C.white,C.ink);sheet(0,0,-34,C.gold,C.ink);g.strokeStyle=C.leaf;g.lineWidth=20;g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(14,34);g.lineTo(38,60);g.lineTo(92,-18);g.stroke()});
+ if(!tall){M.sun(o+pw*.86,ph*.2,1.05);M.sprig(o+pw*.05,ph*.6,.9,.25);M.lotus(o+pw*.09,ph*.17,.7)}else M.sun(o+pw*.8,ph*.1,.7);
+ // 3. follow-ups, in one queue on the river
+ o=pw*3;
+ at(o+pw*(tall?.5:.3),ph*(tall?.26:.42),0,u*(tall?1:1.35),()=>{g.fillStyle=C.gold;g.beginPath();g.moveTo(-66,58);g.bezierCurveTo(-44,34,-50,-6,-42,-34);g.bezierCurveTo(-32,-82,32,-82,42,-34);g.bezierCurveTo(50,-6,44,34,66,58);g.closePath();g.fill();poly([[-72,56],[72,56],[72,70],[-72,70]],C.red);g.fillStyle=C.red;g.beginPath();g.arc(0,84,15,0,7);g.fill();g.beginPath();g.arc(0,-76,12,0,7);g.fill();poly([[-36,2],[36,2],[36,16],[-36,16]],C.white)});
+ if(!tall){M.boat(o+pw*.62,ph*.35,1.35);M.fish(o+pw*.78,ph*.12,.8,Math.PI-.1);M.sprig(o+pw*.07,ph*.98,1,-.1);M.lotus(o+pw*.93,ph*.52,.8)}else{M.boat(o+pw*.5,ph*.55,.85)}
+}
+async function build(){
+ vw=innerWidth;vh=$(".pin").clientHeight;tall=vw<vh*.9;ph=tall?Math.min(720,vh/1.12):512;k=vh/ph;pw=vw/k;dpr=Math.min(devicePixelRatio||1,tall?2:1.5);S=k*dpr;
+ run.style.height=vh+vw*(N-1)*(tall?1.6:1)+"px";
+ document.querySelectorAll(".panel").forEach((e,i)=>{e.style.left=i*vw+"px";const t=e.querySelector("[data-at]");if(t)t.style.cssText=tall?"left:20px;right:20px;bottom:92px":i==3?"right:6vw;bottom:15vh;width:330px":"right:6vw;top:52%;width:"+(i==1?330:320)+"px"});
+ await Promise.all([document.fonts.load("800 90px Baloo"),document.fonts.load("400 17px Hind")]);
+ const im=new Image;im.src="f/khaled.png";await im.decode();
+ const fc=document.createElement("canvas");fc.width=520;fc.height=640;const fg=fc.getContext("2d",{willReadFrequently:true});fg.drawImage(im,0,0);const fd=fg.getImageData(0,0,520,640);for(let i=0;i<fd.data.length;i+=4)if(fd.data[i]+fd.data[i+1]+fd.data[i+2]<8)fd.data[i+3]=0;fg.putImageData(fd,0,0);
+ const W=Math.ceil(pw*N),H=Math.round(ph),c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingEnabled=false;draw(g,fc);const px=g.getImageData(0,0,W,H);
+ const src=await(await fetch("stitch.js")).text().catch(()=>"")||[labels,field,stitches,cloth].map(String).join("\n");
+ const job=`onmessage=e=>{const{px,W,H,pal}=e.data;const L=labels(px,W,H,pal),D=field(L,W,H),R=seeded(7),st=stitches(L,D,W,H,pal,R);const o=new Uint8ClampedArray(W*H*4);cloth(o,L,D,W,H,pal,R);let md=0;for(const s of st)if(!s.c)md=Math.max(md,s.d);postMessage({st,o,md},[o.buffer])}`;
+ const w=new Worker(URL.createObjectURL(new Blob([src+"\n"+job],{type:"text/javascript"})));
+ const r=await new Promise(ok=>{w.onmessage=e=>{ok(e.data);w.terminate()};w.postMessage({px:px.data,W,H,pal},[px.data.buffer])});
+ tiles.forEach(t=>{t.a.remove();t.b.remove()});tiles=[];
+ const cc=document.createElement("canvas");cc.width=W;cc.height=H;cc.getContext("2d").putImageData(new ImageData(r.o,W,H),0,0);
+ for(let i=0;i<N;i++){const mk=(cls)=>{const e=document.createElement("canvas");e.width=Math.ceil(vw*dpr);e.height=Math.ceil(vh*dpr);e.style.left=i*vw+"px";e.style.width=vw+.5+"px";e.className=cls;e.setAttribute("aria-hidden","true");quilt.insertBefore(e,quilt.firstElementChild.nextSibling?quilt.querySelector(".panel"):null);return e};
+  const a=mk("puff"),b=mk("");const ag=a.getContext("2d");ag.drawImage(cc,i*pw,0,pw,H,0,0,a.width,a.height);
+  const st=r.st.filter(s=>s.x>=i*pw-8&&s.x<(i+1)*pw+8).map(s=>{const x=s.x-i*pw;let t;if(!s.c)t=.3+.7*Math.min(1,s.d/Math.min(r.md,120));else if(s.c==10&&!i)t=.42*x/pw;else if(!i&&s.c<10)t=.2+.55*s.y/ph;else t=.05+.6*x/pw;return{...s,x,t:t+Math.random()*.02}}).sort((p,q)=>p.t-q.t);
+  tiles.push({a,b,g:b.getContext("2d"),st,n:0,t0:0,i})}
+ if(calm)tiles.forEach(t=>{t.a.classList.add("on");t.st.forEach(s=>sew(t.g,s,pal[s.c],S));t.n=t.st.length});
+}
+/* ---- one loop: sew, move the cloth, swing the thread ---- */
+let px=0,mx=-1,my=-1,nx=innerWidth*.6,ny=innerHeight*.3,na=.5,front=null;const rope=Array.from({length:18},()=>({x:nx,y:ny,ox:nx,oy:ny}));
+addEventListener("pointermove",e=>{if(e.pointerType!="touch"){mx=e.clientX;my=e.clientY}},{passive:true});
+let anchor={x:60,y:60},last=0;
+function frame(t){
+ requestAnimationFrame(frame);if(!tiles.length||document.hidden)return;
+ const max=run.offsetHeight-vh,goal=Math.min(1,Math.max(0,scrollY/max))*vw*(N-1);px+=(goal-px)*(calm?1:.14);if(Math.abs(goal-px)<.3)px=goal;
+ quilt.style.transform=`translate3d(${-px}px,0,0)`;
+ if(calm)return;
+ front=null;
+ for(const T of tiles){const left=T.i*vw-px;if(left>vw*.72||left<-vw)continue;if(!T.t0){T.t0=t;T.a.classList.add("on")}if(T.n>=T.st.length)continue;
+  const u=(t-T.t0)/3300,e=u<1?u*u*(3-2*u)*.35+u*.65:1;const st=T.st;let c=0;while(T.n<st.length&&(st[T.n].t<=e*1.03||e>=1)&&c++<900){const s=st[T.n++];sew(T.g,s,pal[s.c],S);if(s.c)front={x:T.i*vw+s.x*k,y:s.y*k,a:s.a}}
+  if(!front)front=T.f;else T.f=front}
+ // needle: at the sewing front while it works, then it follows the pointer
+ let gx,gy;if(front){gx=front.x;gy=front.y}else if(mx>=0){gx=mx+px+14;gy=my+6}else{gx=px+vw*(tall?.8:.62)+Math.sin(t/1400)*26;gy=vh*(tall?.12:.6)+Math.cos(t/1100)*16}
+ const sp=front?.3:.16,vx=(gx-nx)*sp,vy=(gy-ny)*sp;nx+=vx;ny+=vy;const want=Math.hypot(vx,vy)>1.2?Math.atan2(-vy,-vx):-.7;let da=want-na;da=Math.atan2(Math.sin(da),Math.cos(da));na+=da*.12;
+ const ex=nx+Math.cos(na)*76,ey=ny+Math.sin(na)*76;rope[0].x=ex;rope[0].y=ey;const lg=vh*.022;
+ for(let i=1;i<rope.length;i++){const p=rope[i],X=p.x,Y=p.y;p.x+=(p.x-p.ox)*.9;p.y+=(p.y-p.oy)*.9+.55;p.ox=X;p.oy=Y}
+ for(let j=0;j<5;j++)for(let i=1;i<rope.length;i++){const a=rope[i-1],b=rope[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-lg)/d;if(i==1){b.x-=dx*f;b.y-=dy*f}else{a.x+=dx*f*.5;a.y+=dy*f*.5;b.x-=dx*f*.5;b.y-=dy*f*.5}}
+ rope[0].x=ex;rope[0].y=ey;let d=`M${ex.toFixed(1)} ${ey.toFixed(1)}`;for(let i=1;i<rope.length-1;i++){const a=rope[i],b=rope[i+1];d+=`Q${a.x.toFixed(1)} ${a.y.toFixed(1)} ${((a.x+b.x)/2).toFixed(1)} ${((a.y+b.y)/2).toFixed(1)}`}
+ $(".needle .t").setAttribute("d",d);$(".needle .n").setAttribute("transform",`translate(${nx.toFixed(1)} ${ny.toFixed(1)}) rotate(${(na*57.296).toFixed(1)})`);
+}
+/* a visitor's own stitch: a small star where they click */
+$(".pin").addEventListener("click",e=>{if(e.target.closest("a,.tag"))return;const X=e.clientX+px,i=Math.min(N-1,X/vw|0),T=tiles[i];if(!T)return;const col=pal[[11,13,12,14,15][Math.random()*5|0]];for(let j=0;j<8;j++)setTimeout(()=>{const a=j*Math.PI/4;sew(T.g,{x:(X-i*vw)/k+Math.cos(a)*9,y:e.clientY/k+Math.sin(a)*9,a,l:10},{...col,thick:2.4},S)},calm?0:j*45)});
+/* ---- the agent: the cloth travels to the proof ---- */
+const where={p1:1,p3:2,p2:3},rep=$(".reply");
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function say(q){const r=Agent.answer(q)??Agent.dontKnow();rep.classList.remove("on");
+ const to=r.cites.map(c=>where[c]).find(v=>v!==undefined);if(to!==undefined)scrollTo({top:(run.offsetHeight-vh)*to/(N-1),behavior:calm?"auto":"smooth"});
+ setTimeout(()=>{const x=el("button","Close","x");x.type="button";x.onclick=()=>rep.classList.remove("on");rep.replaceChildren(el("p",r.text),x);
+ if(r.fit){if(r.fit.no.length)rep.append(el("p","Not on the CV: "+r.fit.no.join(", ")));if(r.fit.years)rep.append(el("p",r.fit.years))}
+ if(r.cites.length){const u=el("ul");r.cites.slice(0,2).forEach(c=>{const l=el("li");l.append(el("span",Agent.cv[c],"src"));u.append(l)});rep.append(u)}
+ const n=el("nav");if(r.link){const a=el("a",r.link.label);a.href=r.link.href;n.append(a)}if(r.handover){const a=el("a","Ask Khaled on WhatsApp");a.href="https://wa.me/"+Agent.me.whatsapp;n.append(a)}if(n.childElementCount)rep.append(n);rep.classList.add("on")},calm?0:260)}
+$(".ask").addEventListener("submit",e=>{e.preventDefault();const i=$("#q"),v=i.value.trim()||"What has he built?";i.value="";say(v)});
+let rt,ow=innerWidth;addEventListener("resize",()=>{if(innerWidth==ow)return;ow=innerWidth;clearTimeout(rt);rt=setTimeout(build,250)});
+build().then(()=>{document.documentElement.dataset.ready=1});requestAnimationFrame(frame);
+}</script></body></html>
