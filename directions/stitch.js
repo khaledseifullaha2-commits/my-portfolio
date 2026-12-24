@@ -69,4 +69,11 @@ function sew(g, s, p, S) {
   g.strokeStyle = "rgba(255,255,255,.3)"; g.lineWidth = t * .28; g.beginPath(); g.moveTo(x - dx * .7 - t * .15, y - dy * .7 - t * .22); g.lineTo(x + dx * .7 - t * .15, y + dy * .7 - t * .22); g.stroke();
 }
 const seeded = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function work({ px, W, H, pal }) {
+  const L = labels(px, W, H, pal), D = field(L, W, H), R = seeded(7), st = stitches(L, D, W, H, pal, R), o = new Uint8ClampedArray(W * H * 4);
+  cloth(o, L, D, W, H, pal, R);
+  let md = 0; for (const s of st) if (!s.c && s.d > md) md = s.d;
+  return { st, o, md };
+}
+if (typeof WorkerGlobalScope !== "undefined") onmessage = (e) => { const r = work(e.data); postMessage(r, [r.o.buffer]); };
 if (typeof module !== "undefined") module.exports = { labels, field, stitches, cloth, sew, seeded };
