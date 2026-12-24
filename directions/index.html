@@ -1,1 +1,11 @@
-<!DOCTYPE html><meta charset="utf-8"><title>x</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Three openings for Khaled's portfolio</title>
+<meta name="claude:search" content="Three working design directions for Khaled Seifullaha's portfolio: Stitched, Stretch and Daylight">
+<style>@font-face{font-family:Hind;src:url(f/hind-600.woff2) format("woff2");font-weight:600}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#101012;overflow:hidden}body{display:flex;flex-direction:column;color:#fff;font:600 16px/1 Hind,system-ui,sans-serif}
+nav{flex:none;display:flex;justify-content:center;gap:clamp(4px,2vw,26px);padding:0 10px}button{font:inherit;color:#c9c9d1;background:none;border:0;padding:15px 12px 11px;cursor:pointer;border-bottom:3px solid transparent}button:hover{color:#fff}button[aria-pressed=true]{color:#fff;border-color:#fff}
+button:focus-visible{outline:3px solid #7aa2ff;outline-offset:-4px}iframe{flex:1;border:0;width:100%;display:block;background:#101012}</style></head>
+<body><nav aria-label="Directions"><button data-f="stitched.html">1. Stitched</button><button data-f="stretch.html">2. Stretch</button><button data-f="daylight.html">3. Daylight</button></nav><iframe title="Chosen direction"></iframe>
+<script>const b=[...document.querySelectorAll("button")],f=document.querySelector("iframe");
+function go(i){b.forEach((x,k)=>x.setAttribute("aria-pressed",k==i));const n=f.cloneNode();n.src=b[i].dataset.f;document.querySelector("iframe").replaceWith(n)}
+b.forEach((x,i)=>x.onclick=()=>{go(i);try{history.replaceState(null,"","#"+(i+1))}catch{}});go(Math.max(0,Math.min(2,(parseInt(location.hash.slice(1))||1)-1)));</script></body></html>
