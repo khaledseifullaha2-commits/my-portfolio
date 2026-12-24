@@ -86,7 +86,7 @@ function draw(g,face){
  g.fillStyle=C.name;g.textBaseline="alphabetic";
  if(!tall){const f=fit("Khaled",pw*.92);g.font=`800 ${f}px Baloo`;g.fillText("Khaled",pw*.04,f*.735+ph*.035);const p=ph*.66,w=p*520/640;g.drawImage(face,pw*.5-w*.565,ph-p,w,p);
   const f2=fit("Seifullaha",pw*.27);g.font=`800 ${f2}px Baloo`;g.fillStyle=C.gold;g.fillText("Seifullaha",pw*.69,ph*.74);
-  M.sprig(pw*.66,ph*.99,1.05,.1);M.lotus(pw*.255,ph*.62,.72)}
+  M.sprig(pw*.66,ph*.99,1.05,.1);M.lotus(pw*.30,ph*.60,.6)}
  else{const f=fit("Khaled",pw*.9);g.font=`800 ${f}px Baloo`;g.fillText("Khaled",pw*.05,f*.735+ph*.03);const p=ph*.62,w=p*520/640;g.drawImage(face,pw*.5-w*.565,ph*.19,w,p);
   const f2=fit("Seifullaha",pw*.5);g.font=`800 ${f2}px Baloo`;g.fillStyle=C.gold;g.fillText("Seifullaha",pw*.46,f*.735+ph*.03+f2*.62)}
  // 1. a messy ad becomes a poster
@@ -119,7 +119,7 @@ async function build(){
  for(let i=0;i<N;i++){const mk=(cls)=>{const e=document.createElement("canvas");e.width=Math.ceil(vw*dpr);e.height=Math.ceil(vh*dpr);e.style.left=i*vw+"px";e.style.width=vw+.5+"px";e.className=cls;e.setAttribute("aria-hidden","true");quilt.insertBefore(e,quilt.firstElementChild.nextSibling?quilt.querySelector(".panel"):null);return e};
   const a=mk("puff"),b=mk("");const ag=a.getContext("2d");ag.drawImage(cc,i*pw,0,pw,H,0,0,a.width,a.height);
   const st=r.st.filter(s=>s.x>=i*pw-8&&s.x<(i+1)*pw+8).map(s=>{const x=s.x-i*pw;let t;if(!s.c)t=.3+.7*Math.min(1,s.d/Math.min(r.md,120));else if(s.c==10&&!i)t=.42*x/pw;else if(!i&&s.c<10)t=.2+.55*s.y/ph;else t=.05+.6*x/pw;return{...s,x,t:t+Math.random()*.02}}).sort((p,q)=>p.t-q.t);
-  tiles.push({a,b,g:b.getContext("2d"),st,n:0,t0:0,i})}
+  tiles.push({a,b,g:b.getContext("2d"),st,bg:i?st.filter(s=>!s.c):[],m:0,n:0,t0:0,i})}
  if(calm)tiles.forEach(t=>{t.a.classList.add("on");t.st.forEach(s=>sew(t.g,s,pal[s.c],S));t.n=t.st.length});
 }
 /* ---- one loop: sew, move the cloth, swing the thread ---- */
@@ -132,8 +132,10 @@ function frame(t){
  quilt.style.transform=`translate3d(${-px}px,0,0)`;
  if(calm)return;
  front=null;
- for(const T of tiles){const left=T.i*vw-px;if(left>vw*.72||left<-vw)continue;if(!T.t0){T.t0=t;T.a.classList.add("on")}if(T.n>=T.st.length)continue;
-  const u=(t-T.t0)/3300,e=u<1?u*u*(3-2*u)*.35+u*.65:1;const st=T.st;let c=0;while(T.n<st.length&&(st[T.n].t<=e*1.03||e>=1)&&c++<900){const s=st[T.n++];sew(T.g,s,pal[s.c],S);if(s.c)front={x:T.i*vw+s.x*k,y:s.y*k,a:s.a}}
+ // once the first panel is done, quilt the ground of the next ones ahead of the visitor
+ const next=tiles[0].n>=tiles[0].st.length&&tiles.find(T=>T.bg.length>T.m);if(next){next.a.classList.add("on");for(let j=0;j<170&&next.m<next.bg.length;j++)sew(next.g,next.bg[next.m++],pal[0],S);if(next.m>=next.bg.length&&!next.n){next.st=next.st.filter(s=>s.c);next.pre=1}}
+ for(const T of tiles){const left=T.i*vw-px;if(left>vw*.72||left<-vw)continue;if(!T.t0){T.t0=t;T.a.classList.add("on");if(!T.pre&&T.m){T.st=T.st.filter(s=>s.c).concat(T.bg.slice(T.m)).sort((p,q)=>p.t-q.t);T.m=T.bg.length}}if(T.n>=T.st.length)continue;
+  const u=(t-T.t0)/(T.pre?2200:3300),e=u<1?u*u*(3-2*u)*.35+u*.65:1;const st=T.st;let c=0;while(T.n<st.length&&(st[T.n].t<=e*1.03||e>=1)&&c++<900){const s=st[T.n++];sew(T.g,s,pal[s.c],S);if(s.c)front={x:T.i*vw+s.x*k,y:s.y*k,a:s.a}}
   if(!front)front=T.f;else T.f=front}
  // needle: at the sewing front while it works, then it follows the pointer
  let gx,gy;if(front){gx=front.x;gy=front.y}else if(mx>=0){gx=mx+px+14;gy=my+6}else{gx=px+vw*(tall?.8:.62)+Math.sin(t/1400)*26;gy=vh*(tall?.12:.6)+Math.cos(t/1100)*16}

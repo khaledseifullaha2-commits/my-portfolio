@@ -119,7 +119,7 @@ const topics = [
     },
     {
         id: "do",
-        k: ["what does khaled do", "what does he do", "what do you do", "day to day", "his job", "current job", "current role", "role", "responsibilities", "about khaled", "about him", "who is khaled", "who is he", "tell me about", "work at", "company", "employer", "enroute", "recruiter", "কাজ", "পরিচয়"],
+        k: ["what does khaled do", "what does he do", "what do you do", "day to day", "his job", "current job", "current role", "role", "responsibilities", "about khaled", "about him", "who is khaled", "who is he", "work at", "company", "employer", "enroute", "recruiter", "কাজ", "পরিচয়"],
         a: () => "He's a talent specialist at Enroute International in Dhaka. He supports hiring end to end: finding candidates, screening CVs, scheduling interviews and coordinating the hire.",
         cites: ["role", "r1"],
         next: ["How much experience does he have?", "What has he built?"],
