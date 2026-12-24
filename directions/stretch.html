@@ -47,7 +47,7 @@ function fit(text){q=text;hits=new Set;extra.forEach(r=>r.e.remove());extra=[];c
  else{rows.forEach(r=>{if(r.re.test(v))hits.add(r)});const f=Agent.checkFit(v+" recruitment screening");const no=(f.fit?.no??[]).slice(0,4);extra=no.map(t=>({t:"No "+t.toLowerCase(),no:true,w:4.6,h:0,v:0,base:1}));extra.forEach(r=>mount(r,"no"));
   if(f.fit?.years){hits.add(rows.at(-1))}
   const n=hits.size-(f.fit?.years?1:0);out.textContent=n||no.length?`${n} line${n==1?"":"s"} of the CV fit${n==1?"s":""} this.${no.length?` ${no.length} thing${no.length==1?" isn't":"s aren't"} on it, and it says so.`:""} ${f.fit?.years??""}`:"Nothing on the CV speaks to that. Khaled would rather say so than pretend."}
- const role=v.replace(/^(an?|the|some|my)\s+/i,"").replace(/\?.*$/,"").split(/\bfor\b|\bwho\b|\bwith\b|[,.]/)[0].trim().slice(0,34);if(!/^(does|what|how|is|can|why|who|where)/i.test(role)&&role)$(".poster strong").textContent=role;weigh()}
+ const role=v.replace(/^(an?|the|some|my)\s+/i,"").replace(/\?.*$/,"").split(/\bfor\b|\bwho\b|\bwith\b|[,.]/)[0].trim().slice(0,34);if(!/^(does|what|how|is|can|why|who|where)/i.test(role)&&role&&!/^(someone|somebody|people)\b/i.test(role))$(".poster strong").textContent=role;weigh()}
 function size(){W=wall.clientWidth;H=wall.clientHeight;[...rows,...extra].forEach(measure)}
 let last=0;
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(.034,(t-last)/1000||.016);last=t;const max=$(".run").offsetHeight-innerHeight,p=Math.min(1,Math.max(0,scrollY/max*1.25));const all=[...rows,...extra],P=rows.find(r=>r.c=="p1");
