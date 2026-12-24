@@ -40,7 +40,7 @@ h1,h2,p{margin:0}
 .hint{right:max(20px,4vw);bottom:max(92px,13vh);font-size:15px;padding-block:9px 6px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}.ask input:focus-visible{outline:0}
 @media(min-width:901px){.reply{left:auto;right:4vw;translate:none;width:400px;bottom:96px}.asked .panel .tag:not(.hello){opacity:0;pointer-events:none}}.panel .tag{transition:opacity .3s}
-@media(max-width:700px){.hint{display:none}.hello{bottom:88px;width:calc(100vw - 40px)}.tag{padding:12px 20px 10px;font-size:16px}.tag h2{font-size:27px}.ask,.reply{padding-inline:0}.reply{padding:14px 20px}}
+@media(max-width:700px){.hint{display:none}.hello{bottom:104px;width:calc(100vw - 40px)}.tag{padding:12px 20px 10px;font-size:16px}.tag h2{font-size:27px}.ask,.reply{padding-inline:0}.reply{padding:14px 20px}}
 @media(prefers-reduced-motion:reduce){.puff,.reply,.reply .src{transition:none}.needle{display:none}}
 </style></head><body>
 <h1 class="sr">Khaled Seifullaha, talent specialist in Dhaka</h1>
@@ -88,7 +88,7 @@ function draw(g,face){
   const f2=fit("Seifullaha",pw*.27);g.font=`800 ${f2}px Baloo`;g.fillStyle=C.gold;g.fillText("Seifullaha",pw*.69,ph*.74);
   M.sprig(pw*.66,ph*.99,1.05,.1);M.lotus(pw*.30,ph*.60,.6)}
  else{const f=fit("Khaled",pw*.9);g.font=`800 ${f}px Baloo`;g.fillText("Khaled",pw*.05,f*.735+ph*.03);const p=ph*.62,w=p*520/640;g.drawImage(face,pw*.5-w*.565,ph*.19,w,p);
-  const f2=fit("Seifullaha",pw*.5);g.font=`800 ${f2}px Baloo`;g.fillStyle=C.gold;g.fillText("Seifullaha",pw*.46,f*.735+ph*.03+f2*.62)}
+  const f2=fit("Seifullaha",pw*.5);g.font=`800 ${f2}px Baloo`;g.fillStyle=C.gold;g.fillText("Seifullaha",pw*.44,f*.735+ph*.045+f2*.72)}
  // 1. a messy ad becomes a poster
  let o=pw;const u=tall?pw/330:ph/512,cx=tall?.5:.36;
  at(o+pw*(tall?.27:.17),ph*(tall?.2:.4),-.16,u*(tall?.62:1),()=>{poly([[-74,-100],[74,-100],[74,100],[-74,100]],C.white);[[-56,-78,86],[-56,-56,110],[-50,-34,70],[-56,-12,104],[-44,10,92],[-56,32,60],[-56,54,108],[-50,76,64]].forEach(([x,y,w],i)=>{at(x,y,(i%3-1)*.07,1,()=>poly([[0,-5],[w,-5],[w,5],[0,5]],i%3==1?C.red:C.ink))})});
@@ -107,7 +107,7 @@ function draw(g,face){
 async function build(){
  vw=innerWidth;vh=$(".pin").clientHeight;tall=vw<vh*.9;ph=tall?Math.min(720,vh/1.12):512;k=vh/ph;pw=vw/k;dpr=Math.min(devicePixelRatio||1,tall?2:1.5);S=k*dpr;
  run.style.height=vh+vw*(N-1)*(tall?1.6:1)+"px";
- document.querySelectorAll(".panel").forEach((e,i)=>{e.style.left=i*vw+"px";const t=e.querySelector("[data-at]");if(t)t.style.cssText=tall?"left:20px;right:20px;bottom:92px":i==3?"right:6vw;bottom:15vh;width:330px":"right:6vw;top:52%;width:"+(i==1?330:320)+"px"});
+ document.querySelectorAll(".panel").forEach((e,i)=>{e.style.left=i*vw+"px";const t=e.querySelector("[data-at]");if(t)t.style.cssText=tall?"left:20px;right:20px;bottom:108px":i==3?"right:6vw;bottom:15vh;width:330px":"right:6vw;top:52%;width:"+(i==1?330:320)+"px"});
  await Promise.all([document.fonts.load("800 90px Baloo"),document.fonts.load("400 17px Hind")]);
  const im=new Image;im.src=FACE;await im.decode();
  const fc=document.createElement("canvas");fc.width=520;fc.height=640;const fg=fc.getContext("2d",{willReadFrequently:true});fg.drawImage(im,0,0);const fd=fg.getImageData(0,0,520,640);for(let i=0;i<fd.data.length;i+=4)if(fd.data[i]+fd.data[i+1]+fd.data[i+2]<8)fd.data[i+3]=0;fg.putImageData(fd,0,0);
