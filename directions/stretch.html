@@ -16,7 +16,7 @@ form output{grid-column:1/-1;font-size:17px;padding-top:7px;min-height:32px;colo
 .row{position:absolute;left:0;top:0;width:100%;overflow:hidden;border-bottom:1px solid var(--ink);background:#fff;transition:background .35s;cursor:pointer;display:block;padding:0;border-width:0 0 1px;text-align:left;color:inherit}
 .row b{position:absolute;left:0;top:0;font:800 100px/1 Any;white-space:nowrap;transform-origin:0 0;display:block}
 .row.hit{background:var(--hot)}.row.no{background:#fff}.row.no b{color:transparent;-webkit-text-stroke:1.6px var(--ink);paint-order:stroke}
-.row small{position:absolute;left:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);bottom:5px;font-size:16px;opacity:0;transition:opacity .3s .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{position:absolute;left:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);bottom:5px;font:400 16px/1.4 Hind,system-ui,sans-serif;opacity:0;transition:opacity .3s .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.show small{opacity:1}
 .work{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4vw;align-items:center;padding:3vh 5vw;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;color:var(--ink)}
 .work.on{opacity:1;visibility:visible}.work h2{font:800 clamp(40px,6vw,92px)/.92 Any;font-stretch:70%}.work p{font-size:20px;max-width:26em;margin:18px 0}.work a{font-weight:600;color:inherit;text-underline-offset:4px}
@@ -37,9 +37,9 @@ const rows=R.map(([t,c,re,w])=>({t,c,re,base:w||1,w:w||1,h:0,v:0}));let extra=[]
 const months=Agent.monthsInRole();const num=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven"][months];rows.at(-1).t=(num||months)+" months in the job";
 function mount(r,cls=""){const e=document.createElement("button");e.type="button";e.className="row "+cls;const b=document.createElement("b");b.textContent=r.t;const s=document.createElement("small");s.textContent=r.c?Agent.cv[r.c]:"Not on the CV. Better to say so.";e.append(b,s);wall.append(e);r.e=e;r.b=b;r.s=s;measure(r);e.onclick=()=>{r.open=!r.open;weigh()}}
 function measure(r){ // pick the font width that needs the least stretching at a comfortable height
- const goal=H*.2;let best=1e9;for(const st of [50,62,75,88,100,120,150]){r.b.style.fontStretch=st+"%";const w=r.b.scrollWidth||1,ratio=(W/w)/(goal/72);const d=Math.abs(Math.log(ratio));if(d<best){best=d;r.st=st;r.nw=w}}r.b.style.fontStretch=r.st+"%"}
-let hits=new Set,q="";
-function weigh(){for(const r of[...rows,...extra]){const hit=hits.has(r)||r.open;r.e.classList.toggle("hit",!r.no&&hit);r.w=r.no?4.6:hit?(hits.size>6?4.4:6.4):hits.size?(r.base>3?2.4:.36):r.base}}
+ const goal=H*.2;let best=1e9;for(const st of [50,62,75,88,100,120,150]){r.b.style.fontStretch=st+"%";const w=r.b.scrollWidth||1,ratio=(W/w)/(goal/72);const d=Math.abs(Math.log(ratio));if(d<best){best=d;r.st=st;r.nw=w}}r.b.style.fontStretch=r.st+"%";const m=pen.measureText(r.t);r.top=50+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2-m.actualBoundingBoxAscent;r.ink=m.actualBoundingBoxAscent+Math.max(0,m.actualBoundingBoxDescent)}
+const pen=document.createElement("canvas").getContext("2d");let hits=new Set,q="";
+function weigh(){for(const r of[...rows,...extra]){const hit=hits.has(r)||!!r.open;r.e.classList.toggle("hit",!r.no&&hit);r.w=r.no?4.6:hit?(hits.size>6?4.4:6.4):hits.size?(r.base>3?2.4:.36):r.base}}
 function fit(text){q=text;hits=new Set;extra.forEach(r=>r.e.remove());extra=[];const v=text.trim();
  if(!v){out.textContent="Type a role, paste an ad or ask a question. Khaled's CV reshapes itself to fit.";rows.forEach(r=>r.open=false);weigh();return}
  rows.forEach(r=>r.open=false);
@@ -53,8 +53,8 @@ let last=0;
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(.034,(t-last)/1000||.016);last=t;const max=$(".run").offsetHeight-innerHeight,p=Math.min(1,Math.max(0,scrollY/max*1.25));const all=[...rows,...extra],P=rows[16];
  const grow=p*p*(3-2*p);let sum=0;for(const r of all)sum+=r.tw=(r.w*(1-grow)+(r===P?60*grow:.0001));let y=0,moving=false;
  for(const r of all){const goal=r.tw/sum*H;if(calm||grow>0&&grow<1){r.h+=(goal-r.h)*(calm?1:.35);r.v=0}else{r.v+=((goal-r.h)*190-r.v*21)*dt;r.h+=r.v*dt}if(r.h<0){r.h=0;r.v=0}
-  const show=r.h>H*.085&&(hits.has(r)||r.open||r.no)&&grow<.2,room=show?24:0,h=Math.max(.5,r.h);const a=Math.max(.01,(h-room-5)/74),key=(y*2|0)+"/"+(h*2|0);
-  if(key!==r.key){r.key=key;r.e.style.transform=`translateY(${y.toFixed(1)}px)`;r.e.style.height=(h+.6).toFixed(1)+"px";r.b.style.transform=`translate(${W*.008}px,${(3-15.5*a).toFixed(2)}px) scale(${(W*.984/r.nw).toFixed(4)},${a.toFixed(4)})`}
+  const show=r.h>H*.085&&(hits.has(r)||r.open||r.no)&&grow<.2,room=show?24:0,h=Math.max(.5,r.h);const a=Math.max(.01,(h-room-Math.min(9,h*.18))/r.ink),key=(y*2|0)+"/"+(h*2|0);
+  if(key!==r.key){r.key=key;r.e.style.transform=`translateY(${y.toFixed(1)}px)`;r.e.style.height=(h+.6).toFixed(1)+"px";r.b.style.transform=`translate(${W*.008}px,${(Math.min(9,h*.18)/2-r.top*a).toFixed(2)}px) scale(${(W*.984/r.nw).toFixed(4)},${a.toFixed(4)})`}
   r.e.classList.toggle("show",show);y+=h}
  P.e.classList.toggle("hit",grow>.05||hits.has(P)||!!P.open);P.b.style.opacity=grow>.82?0:1;$(".work").classList.toggle("on",grow>.9)}
 let auto=!calm,ex=["an HR officer for a garment factory","a recruiter who uses AI tools","someone for payroll and labour law"],ei=0;
@@ -62,5 +62,5 @@ async function demo(){const z=m=>new Promise(r=>setTimeout(r,m));await z(1100);w
 const stop=()=>{if(auto){auto=false;inp.value="";fit("")}};inp.addEventListener("focus",stop);inp.addEventListener("pointerdown",stop);
 let deb;inp.addEventListener("input",()=>{auto=false;clearTimeout(deb);deb=setTimeout(()=>fit(inp.value),160)});$("form").addEventListener("submit",e=>{e.preventDefault();auto=false;if(!inp.value)inp.value=inp.placeholder;fit(inp.value)});
 addEventListener("resize",size);
-document.fonts.load("800 100px Any").then(()=>{W=wall.clientWidth;H=wall.clientHeight;rows.forEach(r=>mount(r));weigh();requestAnimationFrame(frame);demo()});
+document.fonts.load("800 100px Any").then(()=>{pen.font="800 100px Any";W=wall.clientWidth;H=wall.clientHeight;rows.forEach(r=>mount(r));weigh();requestAnimationFrame(frame);demo()});
 }</script></body></html>
